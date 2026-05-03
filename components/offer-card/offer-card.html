@@ -1,0 +1,53 @@
+<!-- ============================================================================
+     offer-card.html — visual reference fragment for OfferCard component
+     ============================================================================
+     COMPOSITION
+     This card composes the Badge atom via a slot comment. Dev consumers should
+     render the Badge component at the slot location.
+
+     DATA POPULATION
+     Field placeholders use the {FIELD_NAME} convention. Mock data lives in
+     the bundle root mock.json under the offers array. Do not replace
+     placeholders with hardcoded values in this file — placeholders are
+     the contract.
+     ============================================================================ -->
+
+<!-- variant: new (default) — render once per offer in {offers[]} -->
+<article class="offer-card" role="listitem" aria-label="{DISCOUNT} discount at {STORE}">
+
+  <div class="offer-card__discount">
+    <div class="offer-card__discount-value">{DISCOUNT}</div>
+    <div class="offer-card__discount-label">{DISCOUNT_LABEL}</div>
+  </div>
+
+  <div class="offer-card__info">
+    <div class="offer-card__store">{STORE}</div>
+    <div class="offer-card__expires">Expires: {VALID_UNTIL}</div>
+  </div>
+
+  <div class="offer-card__meta">
+    <div class="offer-card__brand">{BRAND}</div>
+    <!-- slot: badge variant="success" label="New" -->
+  </div>
+
+</article>
+
+<!-- variant: used — adds offer-card--used modifier and switches the badge variant -->
+<article class="offer-card offer-card--used" role="listitem" aria-label="{DISCOUNT} discount at {STORE}, used">
+
+  <div class="offer-card__discount">
+    <div class="offer-card__discount-value">{DISCOUNT}</div>
+    <div class="offer-card__discount-label">{DISCOUNT_LABEL}</div>
+  </div>
+
+  <div class="offer-card__info">
+    <div class="offer-card__store">{STORE}</div>
+    <div class="offer-card__expires">Expires: {VALID_UNTIL}</div>
+  </div>
+
+  <div class="offer-card__meta">
+    <div class="offer-card__brand">{BRAND}</div>
+    <!-- slot: badge variant="neutral" label="Used" -->
+  </div>
+
+</article>

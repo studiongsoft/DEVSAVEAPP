@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr" translate="no">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -8,7 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=brand-offers">
+  <link rel="stylesheet" href="tokens/tokens.css?v=tokens-source">
+  <link rel="stylesheet" href="styles.css?v=en-toolbar">
 </head>
 <body>
   <div id="app">
@@ -19,53 +20,64 @@
   <div id="toast" class="toast" aria-live="polite" role="status"></div>
 
   <!-- ── DATA ─────────────────────────────────────────────── -->
-  <script src="source/data/products.js"></script>
-  <script src="source/data/stores.js"></script>
-  <script src="source/data/offers.js?v=brand-offers"></script>
+  <script src="data/products.js?v=handoff-structure"></script>
+  <script src="data/stores.js?v=handoff-structure"></script>
+  <script src="data/offers.js?v=handoff-structure"></script>
 
   <!-- ── STATE ────────────────────────────────────────────── -->
-  <script src="source/state/state.js?v=login-form"></script>
+  <script src="state/state.js?v=quick-view-sheet"></script>
 
   <!-- ── UTILS ────────────────────────────────────────────── -->
-  <script src="source/utils/icons.js"></script>
-  <script src="source/utils/helpers.js"></script>
+  <script src="utils/icons.js?v=shopping-cart-icon"></script>
+  <script src="utils/helpers.js?v=radius-row-other"></script>
 
   <!-- ── COMPONENTS ───────────────────────────────────────── -->
-  <script src="source/components/header.js"></script>
-  <script src="source/components/productCard.js?v=brand-offers"></script>
-  <script src="source/components/storeCard.js"></script>
-  <script src="source/components/offerCard.js"></script>
+  <script src="components/header/header.js?v=quick-view-sheet"></script>
+  <script src="components/bottom-bar/bottom-bar.js?v=components-complete"></script>
+  <script src="components/status-hero/status-hero.js?v=asset-icons"></script>
+  <script src="components/empty-state/empty-state.js?v=components-complete"></script>
+  <script src="components/reservation-card/reservation-card.js?v=components-complete"></script>
+  <script src="components/pickup-code/pickup-code.js?v=components-complete"></script>
+  <script src="components/filter-group/filter-group.js?v=components-complete"></script>
+  <script src="components/availability-card/availability-card.js?v=availability-card"></script>
+  <script src="components/auth-form/auth-form.js?v=components-complete"></script>
+  <script src="components/user-menu/user-menu.js?v=cart-flow"></script>
+  <script src="components/product-card/product-card.js?v=feed-overlay-colors"></script>
+  <script src="components/store-card/store-card.js?v=asset-icons"></script>
+  <script src="components/offer-card/offer-card.js?v=handoff-structure"></script>
 
   <!-- ── SCREENS ──────────────────────────────────────────── -->
-  <script src="source/screens/search.js"></script>
-  <script src="source/screens/results.js"></script>
-  <script src="source/screens/favorites.js"></script>
-  <script src="source/screens/login.js?v=login-form"></script>
-  <script src="source/screens/productDetails.js?v=brand-offers"></script>
-  <script src="source/screens/chooseStore.js"></script>
-  <script src="source/screens/pending.js"></script>
-  <script src="source/screens/confirmed.js"></script>
-  <script src="source/screens/pickup.js?v=brand-offers"></script>
-  <script src="source/screens/rejected.js"></script>
-  <script src="source/screens/expired.js"></script>
-  <script src="source/screens/noResults.js"></script>
-  <script src="source/screens/signup.js?v=profile-single-form"></script>
-  <script src="source/screens/locationDenied.js"></script>
+  <script src="pages/search/search.js?v=radius-row-other"></script>
+  <script src="pages/results/results.js?v=en-no-filter-toolbar"></script>
+  <script src="pages/cart/cart.js?v=cart-flow"></script>
+  <script src="pages/login/login.js?v=cart-flow"></script>
+  <script src="pages/product-details/product-details.js?v=size-chart-overlay"></script>
+  <script src="pages/choose-store/choose-store.js?v=handoff-structure"></script>
+  <script src="pages/pending/pending.js?v=handoff-structure"></script>
+  <script src="pages/confirmed/confirmed.js?v=asset-icons"></script>
+  <script src="pages/pickup/pickup.js?v=pickup-spacing"></script>
+  <script src="pages/rejected/rejected.js?v=handoff-structure"></script>
+  <script src="pages/expired/expired.js?v=handoff-structure"></script>
+  <script src="pages/no-results/no-results.js?v=asset-icons"></script>
+  <script src="pages/signup/signup.js?v=cart-flow"></script>
+  <script src="pages/location-denied/location-denied.js?v=asset-icons"></script>
 
   <!-- ── CORE ─────────────────────────────────────────────── -->
   <!-- renderer must come before navigation (needs SCREENS registry) -->
-  <script src="source/core/renderer.js?v=login-form"></script>
-  <script src="source/core/navBar.js?v=login-form"></script>
-  <script src="source/core/navigation.js"></script>
+  <script src="core/renderer.js?v=cart-flow"></script>
+  <script src="core/nav-bar.js?v=cart-flow"></script>
+  <script src="core/navigation.js?v=quick-view-sheet"></script>
 
   <!-- ── HANDLERS ─────────────────────────────────────────── -->
-  <script src="source/handlers/searchHandlers.js"></script>
-  <script src="source/handlers/productHandlers.js"></script>
-  <script src="source/handlers/storeHandlers.js"></script>
-  <script src="source/handlers/authHandlers.js?v=figma-menu"></script>
-  <script src="source/handlers/utilHandlers.js"></script>
+  <script src="handlers/search-handlers.js?v=results-filter-chip"></script>
+  <script src="handlers/product-handlers.js?v=quick-view-sheet"></script>
+  <script src="handlers/cart-handlers.js?v=quick-view-sheet"></script>
+  <script src="handlers/quick-view-handlers.js?v=quick-view-sheet"></script>
+  <script src="handlers/store-handlers.js?v=asset-icons"></script>
+  <script src="handlers/auth-handlers.js?v=quick-view-sheet"></script>
+  <script src="handlers/util-handlers.js?v=asset-icons"></script>
 
   <!-- ── ENTRY POINT ──────────────────────────────────────── -->
-  <script src="source/app.js?v=login-form"></script>
+  <script src="app.js?v=quick-view-sheet"></script>
 </body>
 </html>

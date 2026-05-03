@@ -1,0 +1,39 @@
+<!-- ============================================================================
+     search.html — visual reference fragment for Search page
+     ============================================================================
+     COMPOSITION
+     A page is a component composed of other components. This page composes
+     Chip atoms (filter row) and ProductCard components (results grid) via
+     slot comments. The page itself owns only layout.
+
+     DATA POPULATION
+     The page consumes its page-level mock from the bundle root mock.json
+     (under pages.search), and resolves entity references against the
+     top-level entity arrays (products, etc.).
+     ============================================================================ -->
+
+<main class="search-page">
+  <div class="search-page__container">
+
+    <header class="search-page__header">
+      <h1 class="search-page__title">Search</h1>
+      <p class="search-page__subtitle">Find fashion items at nearby stores</p>
+    </header>
+
+    <section class="search-page__filters" aria-label="Search filters">
+      <div class="search-page__chips" role="radiogroup" aria-label="Category filter">
+        <!-- slot: chip label="All" value="all" active=true -->
+        <!-- slot: chip label="Dresses" value="dresses" active=false -->
+        <!-- slot: chip label="Trousers" value="trousers" active=false -->
+        <!-- slot: chip label="Jackets" value="jackets" active=false -->
+      </div>
+    </section>
+
+    <section class="search-page__results" aria-label="Search results">
+      <div class="search-page__grid" role="list">
+        <!-- slot: product-card foreach product in {products} -->
+      </div>
+    </section>
+
+  </div>
+</main>

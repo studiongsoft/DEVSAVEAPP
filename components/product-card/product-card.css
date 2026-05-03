@@ -1,0 +1,104 @@
+/* ==========================================================================
+   product-card.css
+   --------------------------------------------------------------------------
+   This component COMPOSES Badge and IconButton. Their styles come from their
+   own atom CSS files and are NOT redefined here. This file owns layout and
+   product-specific text treatments only.
+   ========================================================================== */
+
+.product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  background: var(--color-surface-white);
+  border: var(--border-width-thin) solid var(--color-ink-100);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-fast);
+  cursor: pointer;
+}
+
+/* CARVE-OUT: hover lift, single-component effect. See tokens.json meta.carveOuts. */
+.product-card:hover,
+.product-card:active {
+  transform: translateY(calc(var(--border-width-thin) - var(--border-width-thick)));
+  box-shadow: var(--shadow-md);
+}
+
+/* === Media region === */
+.product-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: var(--color-ink-50);
+  overflow: hidden;
+}
+
+.product-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Slot container for Badge atoms — positions them, doesn't style them. */
+.product-card__badges {
+  position: absolute;
+  top: var(--spacing-sm);
+  left: var(--spacing-sm);
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+}
+
+/* === Body region === */
+.product-card__body {
+  padding: var(--spacing-lg);
+}
+
+.product-card__brand {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-ink-400);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wider);
+  margin-bottom: var(--spacing-sm);
+}
+
+.product-card__name {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-ink-900);
+  line-height: var(--line-height-snug);
+  margin-bottom: var(--spacing-sm);
+
+  /* Clamp to 2 lines */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.product-card__price {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-ink-900);
+  margin-bottom: var(--spacing-sm);
+}
+
+.product-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+}
+
+.product-card__stores {
+  font-size: var(--font-size-xs);
+  color: var(--color-ink-400);
+}

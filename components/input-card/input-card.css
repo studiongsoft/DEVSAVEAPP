@@ -1,0 +1,81 @@
+/* ==========================================================================
+   input-card.css — InputCard atom (boxed input with label)
+   ========================================================================== */
+
+.input-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+
+  background: var(--color-surface-white);
+  border: var(--border-width-thin) solid var(--color-ink-100);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
+
+  transition: var(--transition-fast);
+}
+
+.input-card:focus-within {
+  border-color: var(--color-brand-primary);
+  box-shadow: var(--shadow-focus-ring);
+}
+
+/* === Label === */
+.input-card__label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--color-ink-400);
+}
+
+/* === Input === */
+.input-card__input {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-ink-900);
+
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0;
+
+  width: 100%;
+}
+
+.input-card__input::placeholder {
+  color: var(--color-ink-300);
+  font-weight: var(--font-weight-regular);
+}
+
+/* === Helper text === */
+.input-card__helper {
+  font-size: var(--font-size-sm);
+  color: var(--color-ink-400);
+  margin-top: var(--spacing-sm);
+}
+
+/* === Error text === */
+.input-card__error {
+  font-size: var(--font-size-sm);
+  color: var(--color-semantic-error);
+  margin-top: var(--spacing-sm);
+}
+
+/* === Variant: error === */
+.input-card--error {
+  border-color: var(--color-semantic-error);
+}
+
+.input-card--error:focus-within {
+  border-color: var(--color-semantic-error);
+  box-shadow: var(--shadow-focus-ring-error);
+}
+
+/* === Variant: disabled === */
+.input-card--disabled {
+  opacity: var(--opacity-muted);
+  pointer-events: none;
+  background: var(--color-ink-50);
+}

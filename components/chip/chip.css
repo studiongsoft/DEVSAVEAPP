@@ -1,0 +1,72 @@
+/* ==========================================================================
+   chip.css — Chip atom (interactive pill for filters and selections)
+   ========================================================================== */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+
+  background: var(--color-surface-white);
+  color: var(--color-ink-700);
+  border: var(--border-width-thin) solid var(--color-ink-100);
+  border-radius: var(--radius-full);
+
+  cursor: pointer;
+  transition: var(--transition-fast);
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.chip:hover {
+  background: var(--color-ink-50);
+  border-color: var(--color-ink-200);
+}
+
+.chip:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* === Sizes === */
+.chip--sm {
+  font-size: var(--font-size-xs);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  min-height: var(--control-size-xs);
+}
+
+.chip:not(.chip--sm):not(.chip--lg) {
+  padding: var(--spacing-sm) var(--spacing-lg);
+  min-height: var(--control-size-md);
+}
+
+.chip--lg {
+  font-size: var(--font-size-base);
+  padding: var(--spacing-lg) var(--spacing-2xl);
+  min-height: var(--control-size-lg);
+}
+
+/* === State: active === */
+.chip--active {
+  background: var(--color-ink-900);
+  border-color: var(--color-ink-900);
+  color: var(--color-surface-white);
+}
+
+.chip--active:hover {
+  background: var(--color-ink-800);
+  border-color: var(--color-ink-800);
+}
+
+/* === State: disabled === */
+.chip:disabled,
+.chip--disabled {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+  pointer-events: none;
+}

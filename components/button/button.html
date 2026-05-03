@@ -1,0 +1,31 @@
+<!-- ============================================================================
+     button.html — visual reference fragment for Button atom
+     ============================================================================ -->
+
+<!-- variant: primary, size: md (default) -->
+<button type="button" class="button button--primary button--md">{LABEL}</button>
+
+<!-- variant: secondary, size: md -->
+<button type="button" class="button button--secondary button--md">{LABEL}</button>
+
+<!-- variant: ghost, size: md -->
+<button type="button" class="button button--ghost button--md">{LABEL}</button>
+
+<!-- variant: danger, size: md -->
+<button type="button" class="button button--danger button--md">{LABEL}</button>
+
+<!-- size variants on primary -->
+<button type="button" class="button button--primary button--sm">{LABEL}</button>
+<button type="button" class="button button--primary button--lg">{LABEL}</button>
+
+<!-- state: disabled -->
+<button type="button" class="button button--primary button--md" disabled>{LABEL}</button>
+
+<!-- state: loading -->
+<button type="button" class="button button--primary button--md button--loading" aria-busy="true">
+  <span class="button__spinner" aria-hidden="true"></span>
+  <span class="button__label">{LABEL}</span>
+</button>
+
+<!-- modifier: full-width -->
+<button type="button" class="button button--primary button--md button--block">{LABEL}</button>

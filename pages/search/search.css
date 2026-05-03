@@ -1,0 +1,65 @@
+/* ==========================================================================
+   search.css — Search page
+   --------------------------------------------------------------------------
+   PAGE LAYOUT ONLY. Live styles are in styles.css under `.search-page`.
+   Minimum 16px (--spacing-lg) between major blocks; price row uses CSS grid
+   (minmax(0,1fr)) so Min/Max never overflow the content width.
+   ========================================================================== */
+
+.search-page {
+  background: var(--color-surface-white);
+  min-height: var(--layout-viewport-full-height);
+  font-family: var(--font-family-base);
+}
+
+.search-page__container {
+  max-width: var(--layout-screen-max-width);
+  margin: 0 auto;
+  padding: var(--spacing-2xl) var(--spacing-2xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2xl);
+}
+
+.search-page__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.search-page__title {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-black);
+  color: var(--color-ink-900);
+  letter-spacing: var(--letter-spacing-tight);
+  line-height: var(--line-height-tight);
+}
+
+.search-page__subtitle {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-ink-400);
+  line-height: var(--line-height-normal);
+}
+
+.search-page__filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.search-page__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.search-page__results {
+  /* Container for the results grid. */
+}
+
+.search-page__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-lg);
+}

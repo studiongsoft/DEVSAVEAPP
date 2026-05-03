@@ -1,0 +1,76 @@
+<!-- ============================================================================
+     product-card.html — visual reference fragment for ProductCard component
+     ============================================================================
+     COMPOSITION
+     - Badge atoms via slot comments in __badges
+     - IconButton atom via slot comment in __meta (favorite button)
+
+     DATA POPULATION
+     Field placeholders use {FIELD_NAME}. Mock data is in the bundle root mock.json under products.
+     ============================================================================ -->
+
+<!-- variant: exact match, not favorited -->
+<article class="product-card" role="listitem" aria-label="{NAME} by {BRAND}, ${PRICE}">
+
+  <div class="product-card__media">
+    <img class="product-card__img" src="{IMAGE_SRC}" alt="{NAME}">
+    <div class="product-card__badges">
+      <!-- slot: badge variant="success" label="Exact match" -->
+    </div>
+  </div>
+
+  <div class="product-card__body">
+    <div class="product-card__brand">{BRAND}</div>
+    <div class="product-card__name">{NAME}</div>
+    <div class="product-card__price">${PRICE}</div>
+    <div class="product-card__meta">
+      <div class="product-card__stores">{STORE_COUNT} stores · {NEAREST_DIST}</div>
+      <!-- slot: icon-button variant="ghost" size="sm" icon="heart" ariaLabel="Add to favorites" active=false -->
+    </div>
+  </div>
+
+</article>
+
+<!-- variant: similar match -->
+<article class="product-card" role="listitem" aria-label="{NAME} by {BRAND}, ${PRICE}">
+
+  <div class="product-card__media">
+    <img class="product-card__img" src="{IMAGE_SRC}" alt="{NAME}">
+    <div class="product-card__badges">
+      <!-- slot: badge variant="info" label="Similar item" -->
+    </div>
+  </div>
+
+  <div class="product-card__body">
+    <div class="product-card__brand">{BRAND}</div>
+    <div class="product-card__name">{NAME}</div>
+    <div class="product-card__price">${PRICE}</div>
+    <div class="product-card__meta">
+      <div class="product-card__stores">{STORE_COUNT} stores · {NEAREST_DIST}</div>
+      <!-- slot: icon-button variant="ghost" size="sm" icon="heart" ariaLabel="Add to favorites" active=false -->
+    </div>
+  </div>
+
+</article>
+
+<!-- state: favorited -->
+<article class="product-card" role="listitem" aria-label="{NAME} by {BRAND}, ${PRICE}">
+
+  <div class="product-card__media">
+    <img class="product-card__img" src="{IMAGE_SRC}" alt="{NAME}">
+    <div class="product-card__badges">
+      <!-- slot: badge variant="success" label="Exact match" -->
+    </div>
+  </div>
+
+  <div class="product-card__body">
+    <div class="product-card__brand">{BRAND}</div>
+    <div class="product-card__name">{NAME}</div>
+    <div class="product-card__price">${PRICE}</div>
+    <div class="product-card__meta">
+      <div class="product-card__stores">{STORE_COUNT} stores · {NEAREST_DIST}</div>
+      <!-- slot: icon-button variant="ghost" size="sm" icon="heart-filled" ariaLabel="Remove from favorites" active=true -->
+    </div>
+  </div>
+
+</article>

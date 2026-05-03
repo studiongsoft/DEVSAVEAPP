@@ -1,0 +1,93 @@
+/* ==========================================================================
+   icon-button.css — IconButton atom
+   ========================================================================== */
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  background: transparent;
+  border: var(--border-width-thin) solid transparent;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  color: var(--color-ink-700);
+  transition: var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.icon-button:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.icon-button__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* === Size modifiers === */
+.icon-button--sm {
+  width: var(--control-size-sm);
+  height: var(--control-size-sm);
+}
+
+.icon-button--md {
+  width: var(--control-size-md);
+  height: var(--control-size-md);
+}
+
+.icon-button--lg {
+  width: var(--control-size-xl);
+  height: var(--control-size-xl);
+}
+
+/* Default size if none specified */
+.icon-button:not(.icon-button--sm):not(.icon-button--md):not(.icon-button--lg) {
+  width: var(--control-size-md);
+  height: var(--control-size-md);
+}
+
+/* === Variant modifiers === */
+.icon-button--ghost {
+  background: transparent;
+}
+
+.icon-button--ghost:hover {
+  background: var(--color-ink-50);
+}
+
+.icon-button--filled {
+  background: var(--color-ink-50);
+  color: var(--color-ink-900);
+}
+
+.icon-button--filled:hover {
+  background: var(--color-ink-100);
+}
+
+.icon-button--outlined {
+  border-color: var(--color-ink-200);
+  color: var(--color-ink-700);
+}
+
+.icon-button--outlined:hover {
+  background: var(--color-ink-50);
+  border-color: var(--color-ink-300);
+}
+
+/* === State: active (toggle on) === */
+.icon-button--active {
+  color: var(--color-brand-primary);
+}
+
+/* === State: disabled === */
+.icon-button:disabled,
+.icon-button--disabled {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+  pointer-events: none;
+}

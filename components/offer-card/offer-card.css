@@ -1,0 +1,104 @@
+/* ==========================================================================
+   offer-card.css
+   --------------------------------------------------------------------------
+   This component COMPOSES the Badge atom (see badge.css) — it does NOT
+   redefine badge styles.
+   ========================================================================== */
+
+.offer-card {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+
+  background: var(--color-surface-white);
+  border: var(--border-width-thin) solid var(--color-ink-100);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-fast);
+  cursor: pointer;
+}
+
+/* CARVE-OUT: hover lift is a single-component effect; not yet reused.
+   See tokens.json meta.carveOuts for the rule. */
+.offer-card:hover {
+  transform: translateY(calc(var(--border-width-thin) - var(--border-width-thick)));
+  box-shadow: var(--shadow-md);
+}
+
+/* Modifier: used */
+.offer-card--used {
+  opacity: var(--opacity-deemphasized);
+}
+
+.offer-card--used:hover {
+  transform: none;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Element: discount block */
+.offer-card__discount {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-width: var(--spacing-6xl);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  background: var(--color-brand-primary-a08);
+  border-radius: var(--radius-md);
+}
+
+.offer-card__discount-value {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-heavy);
+  color: var(--color-brand-primary);
+  line-height: var(--line-height-tight);
+}
+
+.offer-card__discount-label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-brand-primary);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+  margin-top: var(--spacing-sm);
+}
+
+/* Element: info block */
+.offer-card__info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  min-width: 0;
+}
+
+.offer-card__store {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-ink-900);
+}
+
+.offer-card__expires {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-ink-400);
+}
+
+/* Element: meta block */
+.offer-card__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--spacing-sm);
+}
+
+.offer-card__brand {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-ink-500);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wider);
+}

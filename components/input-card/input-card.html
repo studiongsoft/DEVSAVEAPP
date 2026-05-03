@@ -1,0 +1,59 @@
+<!-- ============================================================================
+     input-card.html — visual reference fragment for InputCard atom
+     ============================================================================
+     A boxed input with floating label. Used heavily in login/signup forms.
+     ============================================================================ -->
+
+<!-- variant: default -->
+<div class="input-card">
+  <label class="input-card__label" for="{INPUT_ID}">{LABEL}</label>
+  <input
+    type="text"
+    id="{INPUT_ID}"
+    class="input-card__input"
+    placeholder="{PLACEHOLDER}"
+    aria-label="{LABEL}"
+  >
+</div>
+
+<!-- variant: with helper text -->
+<div class="input-card">
+  <label class="input-card__label" for="{INPUT_ID}">{LABEL}</label>
+  <input
+    type="text"
+    id="{INPUT_ID}"
+    class="input-card__input"
+    placeholder="{PLACEHOLDER}"
+    aria-label="{LABEL}"
+    aria-describedby="{INPUT_ID}-helper"
+  >
+  <div class="input-card__helper" id="{INPUT_ID}-helper">{HELPER_TEXT}</div>
+</div>
+
+<!-- state: error -->
+<div class="input-card input-card--error">
+  <label class="input-card__label" for="{INPUT_ID}">{LABEL}</label>
+  <input
+    type="text"
+    id="{INPUT_ID}"
+    class="input-card__input"
+    placeholder="{PLACEHOLDER}"
+    aria-label="{LABEL}"
+    aria-invalid="true"
+    aria-describedby="{INPUT_ID}-error"
+  >
+  <div class="input-card__error" id="{INPUT_ID}-error" role="alert">{ERROR_MESSAGE}</div>
+</div>
+
+<!-- state: disabled -->
+<div class="input-card input-card--disabled">
+  <label class="input-card__label" for="{INPUT_ID}">{LABEL}</label>
+  <input
+    type="text"
+    id="{INPUT_ID}"
+    class="input-card__input"
+    placeholder="{PLACEHOLDER}"
+    aria-label="{LABEL}"
+    disabled
+  >
+</div>
