@@ -27,41 +27,46 @@ function renderSearch() {
   <div class="screen-content search-page">
 
     <div class="search-page__container">
-      <header class="search-page__header">
-        <h1 class="search-page__title">Search</h1>
-        <p class="search-page__subtitle">Find fashion items at nearby stores</p>
-      </header>
 
-      <div class="search-wrap search-page__search-wrap${state.searchQuery.trim() ? ' search-wrap--has-clear' : ''}">
-        <span class="search-icon-left">${icons.search}</span>
+      <div class="search-wrap search-page__search-wrap input-card input-card--line auth-line-field${state.searchQuery.trim() ? ' search-wrap--has-clear' : ''}">
+        <div class="auth-line-field__control search-line-field__control">
+          <span class="search-icon-left" aria-hidden="true">
+            <svg class="app-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" focusable="false">
+              <circle cx="11" cy="11" r="6.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M15.75 15.75 20 20" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
         <input
           type="text"
-          class="search-input"
+          class="search-input input-card__input"
           id="search-query-input"
-          placeholder="Search for an item..."
+          placeholder="search for items at nearby sores."
           value="${escapeHtml(state.searchQuery)}"
+          data-scope="search"
+          data-field="query"
           aria-label="Search for an item"
           autocomplete="off"
         >
         ${state.searchQuery.trim() ? `
         <button type="button" class="search-clear-btn field-clear-btn" data-action="clear-search-query" aria-label="Clear search text">×</button>
         ` : ''}
+        </div>
       </div>
 
       <section class="search-page__filters" aria-label="Quick categories">
         <p class="filter-label">Quick categories</p>
         <div class="search-page__chips" id="quick-categories" role="radiogroup" aria-label="Category filters">
-      ${visibleQuickCategories.map(c => `
-        <button class="chip chip--lg${state.selectedCategories.includes(c.label) ? ' chip--active' : ''}"
-             id="cat-btn-${c.label.toLowerCase()}"
-             data-action="toggle-category"
-             data-category="${c.label}"
-             role="radio"
-             aria-label="${c.label}"
-             aria-checked="${state.selectedCategories.includes(c.label)}">
-          ${icons[c.icon]} ${c.label}
-        </button>
-      `).join('')}
+      ${visibleQuickCategories.map(c => renderFilterChip({
+        label: c.label,
+        value: c.label,
+        active: state.selectedCategories.includes(c.label),
+        action: 'toggle-category',
+        dataName: 'category',
+        role: 'radio',
+        ariaChecked: state.selectedCategories.includes(c.label),
+        ariaPressed: null,
+        className: 'search-category-chip',
+      })).join('')}
         </div>
         <button
           class="quick-categories-toggle"
@@ -99,11 +104,13 @@ function renderSearch() {
       <div class="filter-group">
         <p class="filter-label">Max price</p>
         <div class="price-range price-range--single">
-          <div class="price-input-wrap${String(state.priceMax).trim() ? ' price-input-wrap--has-clear' : ''}">
-            <input type="number" class="price-input" id="price-max" placeholder="Max $" value="${state.priceMax}" aria-label="Maximum price" min="0" step="1">
+          <div class="price-input-wrap input-card input-card--line auth-line-field${String(state.priceMax).trim() ? ' price-input-wrap--has-clear' : ''}">
+            <div class="auth-line-field__control price-line-field__control">
+            <input type="number" class="price-input input-card__input" id="price-max" placeholder="Max $" value="${state.priceMax}" data-scope="search" data-field="price-max" aria-label="Maximum price" min="0" step="1">
             ${String(state.priceMax).trim() ? `
             <button type="button" class="price-clear-btn field-clear-btn" data-action="clear-price-max" aria-label="Clear maximum price">×</button>
             ` : ''}
+            </div>
           </div>
         </div>
       </div>
@@ -111,26 +118,27 @@ function renderSearch() {
       <div class="filter-group">
         <p class="filter-label">Location</p>
         <div class="filter-options search-location-mode" role="radiogroup" aria-label="Search location">
-          <button
-            class="filter-opt chip chip--sm${locationMode === 'current' ? ' selected chip--active' : ''}"
-            data-action="select-search-location-mode"
-            data-location-mode="current"
-            aria-label="Search around my location"
-            aria-pressed="${locationMode === 'current'}">
-            ${icons.location} My location
-          </button>
-          <button
-            class="filter-opt chip chip--sm${locationMode === 'address' ? ' selected chip--active' : ''}"
-            data-action="select-search-location-mode"
-            data-location-mode="address"
-            aria-label="Search by address"
-            aria-pressed="${locationMode === 'address'}">
-            Address
-          </button>
+          ${renderFilterChip({
+            label: 'My location',
+            value: 'current',
+            active: locationMode === 'current',
+            action: 'select-search-location-mode',
+            dataName: 'location-mode',
+            role: 'radio',
+            ariaChecked: locationMode === 'current',
+          })}
+          ${renderFilterChip({
+            label: 'Address',
+            value: 'address',
+            active: locationMode === 'address',
+            action: 'select-search-location-mode',
+            dataName: 'location-mode',
+            role: 'radio',
+            ariaChecked: locationMode === 'address',
+          })}
         </div>
 
         <label class="search-address-card${locationMode === 'address' ? '' : ' search-address-card--disabled'}">
-          <span class="search-address-card__label">Address or city</span>
           <input
             type="text"
             class="search-address-card__input"
@@ -151,25 +159,6 @@ function renderSearch() {
       })}
     </div>
 
-    <!-- Recent Searches -->
-    <div class="recent-searches-header">
-      <p class="filter-label">Recent searches</p>
-    </div>
-    <div class="recent-searches">
-      ${state.recentSearches.length ? state.recentSearches.map(q => `
-        <div class="recent-item" role="group">
-          <button type="button" class="recent-item-main" data-action="set-search" data-query="${escapeHtml(q)}" aria-label="Search for ${escapeHtml(q)}">
-            <span class="recent-item-icon">${icons.search}</span>
-            <span class="recent-item-text">${escapeHtml(q)}</span>
-            <span class="recent-item-arrow" aria-hidden="true">↗</span>
-          </button>
-          <button type="button" class="recent-item-clear field-clear-btn" data-action="remove-recent-search" data-query="${escapeHtml(q)}" aria-label="Remove ${escapeHtml(q)} from recent">×</button>
-        </div>
-      `).join('') : `
-        <p class="recent-searches-empty">No recent searches</p>
-      `}
-    </div>
-
     <div class="gap-spacer"></div>
   </div>
 
@@ -180,7 +169,6 @@ function renderSearch() {
       className: 'btn btn-primary button button--primary button--lg button--block',
       attrs: { 'data-action': 'submit-search' },
       ariaLabel: 'Search nearby',
-      icon: icons.search,
       label: 'Search nearby',
     },
   ], {

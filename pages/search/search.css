@@ -28,18 +28,19 @@
 }
 
 .search-page__title {
-  font-size: var(--font-size-3xl);
-  font-weight: var(--font-weight-black);
-  color: var(--color-ink-900);
-  letter-spacing: var(--letter-spacing-tight);
-  line-height: var(--line-height-tight);
+  font-family: var(--type-page-title-family, var(--font-family-display));
+  font-size: var(--type-page-title-size, var(--font-size-title));
+  font-weight: var(--type-page-title-weight, var(--font-weight-regular));
+  color: var(--type-page-title-color, var(--color-ink-700));
+  letter-spacing: var(--type-page-title-letter-spacing, var(--letter-spacing-title));
+  line-height: var(--type-page-title-line-height, var(--line-height-title));
 }
 
 .search-page__subtitle {
-  font-size: var(--font-size-base);
+  font-size: var(--type-page-copy-size, var(--font-size-md));
   font-weight: var(--font-weight-regular);
-  color: var(--color-ink-400);
-  line-height: var(--line-height-normal);
+  color: var(--type-page-copy-color, var(--color-ink-400));
+  line-height: var(--type-page-copy-line-height, var(--line-height-normal));
 }
 
 .search-page__filters {

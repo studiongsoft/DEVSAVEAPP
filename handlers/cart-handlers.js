@@ -182,14 +182,30 @@ function renderCartLinesHTML() {
   return lines.map(line => renderCartLineRowHTML(line)).join('');
 }
 
-function renderCartLineVariantBits(line) {
+function renderCartLineMetaLines(line) {
   const size = line.size ? escapeHtml(line.size) : '—';
   const raw = line.color ? String(line.color).trim() : '';
   const hex = raw && /^#[0-9A-Fa-f]{3,8}$/.test(raw) ? raw : '';
-  const colorPart = hex
-    ? `<span class="cart-line__color-chip" style="background-color:${hex}" title="${escapeHtml(hex)}"></span>`
-    : (raw ? escapeHtml(raw) : '—');
-  return `<span class="cart-line__variant">${size} · ${colorPart}</span>`;
+  const colorChip = hex
+    ? `<span class="cart-line__color-chip cart-line__color-chip--meta" style="background-color:${hex}" title="${escapeHtml(hex)}"></span>`
+    : (raw ? `<span class="cart-line__meta-color">${escapeHtml(raw)}</span>` : '');
+  const store = line.storeId ? STORE_LIST.find(s => s.id === line.storeId) : null;
+  const storeLabel = store ? escapeHtml(store.name.toUpperCase()) : '—';
+  return `
+    <p class="cart-line__meta-line cart-line__meta-line--size">
+      <span>Size: ${size}</span>${colorChip}
+    </p>
+    <p class="cart-line__meta-line"><span>Store: ${storeLabel}</span></p>`;
+}
+
+function renderCartLineDistanceRow(line) {
+  const store = line.storeId ? STORE_LIST.find(s => s.id === line.storeId) : null;
+  if (!store || !store.distance) return '';
+  return `
+    <div class="cart-line__distance">
+      ${renderIcon('location', 'app-icon cart-line__distance-icon')}
+      <span class="cart-line__distance-text">${escapeHtml(store.distance)} away</span>
+    </div>`;
 }
 
 function renderCartLineStatusAndCta(line) {
@@ -207,7 +223,7 @@ function renderCartLineStatusAndCta(line) {
           <span class="cart-line__reservation-meta">Pick up at ${storeName || 'store'}${codeBit}</span>
         </div>`,
       cta: `
-        <button type="button" class="cart-line__save-store cart-line__save-store--primary" data-action="cart-line-pickup" data-cart-line-id="${lineIdAttr}">
+        <button type="button" class="cart-line__save-store cart-line__save-store--primary cart-line__save-store--figma" data-action="cart-line-pickup" data-cart-line-id="${lineIdAttr}">
           ${icons.navigate}<span>Pickup</span>
         </button>`,
     };
@@ -220,7 +236,7 @@ function renderCartLineStatusAndCta(line) {
           <span class="cart-line__reservation-meta">Waiting for ${storeName || 'the store'} to confirm your request</span>
         </div>`,
       cta: `
-        <button type="button" class="cart-line__save-store cart-line__save-store--secondary" data-action="cart-line-view-reservation" data-cart-line-id="${lineIdAttr}">
+        <button type="button" class="cart-line__save-store cart-line__save-store--secondary cart-line__save-store--figma" data-action="cart-line-view-reservation" data-cart-line-id="${lineIdAttr}">
           ${icons.clock}<span>View status</span>
         </button>`,
     };
@@ -233,20 +249,16 @@ function renderCartLineStatusAndCta(line) {
           <span class="cart-line__reservation-meta">${storeName ? `Store: ${storeName} — send your reservation to finish` : 'Almost done'}</span>
         </div>`,
       cta: `
-        <button type="button" class="cart-line__save-store" data-action="cart-line-save" data-cart-line-id="${lineIdAttr}">
-          ${icons.store}<span>Continue reservation</span>
+        <button type="button" class="cart-line__save-store cart-line__save-store--figma btn btn-primary button button--primary button--lg button--block" data-action="cart-line-save" data-cart-line-id="${lineIdAttr}">
+          <span>Continue reservation</span>
         </button>`,
     };
   }
   return {
-    statusRow: `
-      <div class="cart-line__reservation" role="status">
-        <span class="cart-line__badge cart-line__badge--new">Not reserved</span>
-        <span class="cart-line__reservation-meta cart-line__reservation-meta--with-store-icon">${icons.store}<span>Request a hold</span></span>
-      </div>`,
+    statusRow: ``,
     cta: `
-      <button type="button" class="cart-line__save-store btn--icon-only" data-action="cart-line-save" data-cart-line-id="${lineIdAttr}" aria-label="Choose store">
-        ${icons.store}
+      <button type="button" class="cart-line__save-store cart-line__save-store--figma btn btn-primary button button--primary button--lg button--block" data-action="cart-line-save" data-cart-line-id="${lineIdAttr}">
+        <span>Choose store</span>
       </button>`,
   };
 }
@@ -254,6 +266,7 @@ function renderCartLineStatusAndCta(line) {
 function renderCartLineRowHTML(line) {
   const p = PRODUCTS.find(pr => pr.id === line.productId);
   if (!p) return '';
+  const lineStatus = getNormalizedCartLineStatus(line);
   const qty = getLineQty(line);
   const unit = Number(p.price) || 0;
   const lineTotal = unit * qty;
@@ -262,34 +275,43 @@ function renderCartLineRowHTML(line) {
     : `<span class="cart-line__thumb-emoji">${getProductEmoji(p.imgType)}</span>`;
   const lineIdAttr = escapeHtml(line.lineId);
   const { statusRow, cta } = renderCartLineStatusAndCta(line);
+  const qtyBlock = qty > 1
+    ? `<div class="cart-line__price-block cart-line__price-block--figma">
+        <span class="cart-line__price-figma">$${unit}</span>
+        <span class="cart-line__price-qty">× ${qty} · $${lineTotal}</span>
+      </div>`
+    : `<div class="cart-line__price-block cart-line__price-block--figma">
+        <span class="cart-line__price-figma">$${unit}</span>
+      </div>`;
   return `
-  <article class="cart-line cart-line--rich" role="listitem">
-    <div class="cart-line__top">
-      <div class="cart-line__details">
-        <span class="cart-line__brand">${escapeHtml(p.brand)}</span>
-        <button type="button" class="cart-line__title-link click-layer" data-action="open-cart-line-product" data-cart-line-id="${lineIdAttr}">
+  <article class="cart-line cart-line--rich cart-line--figma" role="listitem">
+    <div class="cart-line__card-top">
+      <button type="button" class="cart-line__media-btn click-layer" data-action="open-cart-line-product" data-cart-line-id="${lineIdAttr}" aria-label="Open product">
+        <span class="cart-line__media cart-line__media--figma">${img}</span>
+      </button>
+      <div class="cart-line__details cart-line__details--figma">
+        <span class="cart-line__brand cart-line__brand--figma">${escapeHtml(p.brand)}</span>
+        ${lineStatus === 'none' ? '<span class="cart-line__badge cart-line__badge--new cart-line__badge--inline">Not reserved</span>' : ''}
+        <button type="button" class="cart-line__title-link cart-line__title-link--figma click-layer" data-action="open-cart-line-product" data-cart-line-id="${lineIdAttr}">
           ${escapeHtml(p.name)}
         </button>
-        ${renderCartLineVariantBits(line)}
-        <div class="cart-line__price-block">
-          <span class="cart-line__price-sale">$${unit}</span>
-          ${qty > 1 ? `<span class="cart-line__price-times">× ${qty}</span><span class="cart-line__price-line">$${lineTotal}</span>` : ''}
-        </div>
+        ${renderCartLineMetaLines(line)}
+        ${qtyBlock}
+        ${renderCartLineDistanceRow(line)}
       </div>
-      <button type="button" class="cart-line__media-btn click-layer" data-action="open-cart-line-product" data-cart-line-id="${lineIdAttr}" aria-label="Open product">
-        <span class="cart-line__media">${img}</span>
-      </button>
     </div>
     ${statusRow}
-    <div class="cart-line__toolbar">
-      <button type="button" class="cart-line__remove-text" data-action="remove-cart-line" data-cart-line-id="${lineIdAttr}">Remove</button>
+    <div class="cart-line__toolbar cart-line__toolbar--figma">
+      <button type="button" class="cart-line__remove-text" data-action="remove-cart-line" data-cart-line-id="${lineIdAttr}" aria-label="Remove item">
+        Remove
+      </button>
       <div class="cart-line__qty-stepper" role="group" aria-label="Quantity">
         <button type="button" class="cart-line__qty-btn" data-action="cart-line-dec" data-cart-line-id="${lineIdAttr}" aria-label="Decrease quantity">−</button>
         <span class="cart-line__qty-val" aria-live="polite">${qty}</span>
-        <button type="button" class="cart-line__qty-btn" data-action="cart-line-inc" data-cart-line-id="${lineIdAttr}" aria-label="Increase quantity">+</button>
+        <button type="button" class="cart-line__qty-btn" data-action="cart-line-inc" data-cart-line-id="${lineIdAttr}" aria-label="Increase quantity">${renderIcon('add', 'app-icon cart-line__qty-icon')}</button>
       </div>
     </div>
-    ${cta}
+    <div class="cart-line__cta-band">${cta}</div>
   </article>`;
 }
 
@@ -302,7 +324,7 @@ function renderCartDrawer() {
       <div class="cart-drawer__head-row">
         <button type="button" class="icon-btn cart-drawer__close" data-action="close-cart" aria-label="Close cart">${icons.xmark}</button>
         <div class="cart-drawer__title-block">
-          ${icons.cart}
+          ${renderIcon('cart', 'app-icon cart-drawer__title-icon')}
           <span id="cart-drawer-item-count" class="cart-drawer-count">${formatCartItemsLabel(totalQty)}</span>
         </div>
       </div>

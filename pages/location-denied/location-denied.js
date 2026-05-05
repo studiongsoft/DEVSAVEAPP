@@ -5,7 +5,7 @@
 function renderLocationDenied() {
   return `
   ${headerHTML(false)}
-  <div class="screen-content">
+  <div class="screen-content location-denied-screen">
     ${renderStatusHero({
       variant: 'status-icon-neutral',
       icon: statusIcons.locationDenied,
@@ -35,12 +35,11 @@ function renderLocationDenied() {
       className: 'btn btn-primary',
       attrs: { 'data-action': 'enable-location' },
       ariaLabel: 'Enable location',
-      icon: icons.location,
       label: 'Enable location',
     },
     {
       id: 'search-by-city-btn',
-      className: 'btn btn-ghost btn-sm',
+      className: 'btn btn-secondary button button--secondary button--lg button--block',
       attrs: { 'data-action': 'navigate', 'data-screen': 'search' },
       ariaLabel: 'Search by city instead',
       label: 'Search by city instead',

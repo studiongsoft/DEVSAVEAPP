@@ -9,9 +9,12 @@ function renderChooseStore() {
 
   return `
   ${headerHTML(true)}
-  <div class="screen-content">
+  <div class="screen-content choose-store-screen">
+    <div class="choose-store-top-icon-wrap" aria-hidden="true">
+      <img class="choose-store-top-icon" src="assets/icons/vuesax/linear/Property 1=Shopping Bag.svg" alt="">
+    </div>
     <div class="section-header">
-      <h1 class="section-title section-title--with-store-icon">${icons.store}<span class="section-title__text">Reserve your item — pick a store below</span></h1>
+      <h1 class="section-title section-title--with-store-icon">${icons.store}<span class="section-title__text">Pick a store below</span></h1>
       <p class="section-subtitle">
         ${p ? `${p.name} · Size ${state.selectedSize}` : ''}${p && state.selectedSize ? ` is available in the stores below` : ''}
       </p>

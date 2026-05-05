@@ -7,13 +7,13 @@ Triggers an action. The most reused interactive primitive across the app.
 See `button.html`.
 
 ## Anatomy
-A single `<button>` element. When in `loading` state, it contains two child `<span>` elements: `__spinner` and `__label`.
+A single `<button>` element. Buttons may include an 18px leading icon followed by `__label`. When in `loading` state, it contains `__spinner` and `__label`.
 
 ## Variants
 
 | Variant     | Modifier class       | Use when                                                  |
 |-------------|----------------------|-----------------------------------------------------------|
-| `primary`   | `button--primary`    | The dominant call-to-action on a screen.                  |
+| `primary`   | `button--primary`    | The dominant call-to-action on a screen. Also called `main` in Figma. |
 | `secondary` | `button--secondary`  | Supporting actions next to a primary.                     |
 | `ghost`     | `button--ghost`      | Tertiary actions, dialog cancel, low-emphasis links.      |
 | `danger`    | `button--danger`     | Destructive or irreversible actions.                       |
@@ -44,6 +44,7 @@ A button MUST have exactly one size modifier.
   "variant":  "primary" | "secondary" | "ghost" | "danger",
   "size":     "sm" | "md" | "lg",
   "block":    boolean,
+  "icon":     "buttonStore" | "buttonHeart" | null,
   "disabled": boolean,
   "loading":  boolean
 }
@@ -55,6 +56,7 @@ A button MUST have exactly one size modifier.
 | `variant`  | `'primary' \| 'secondary' \| 'ghost' \| 'danger'`  | yes      | —         | No default; consumer must specify.                 |
 | `size`     | `'sm' \| 'md' \| 'lg'`                              | no       | `'md'`    | Defaults to medium.                                |
 | `block`    | boolean                                             | no       | `false`   | Full-width when true.                              |
+| `icon`     | string \| null                                      | no       | `null`    | Optional leading icon. Primary Figma example uses `buttonStore`; secondary uses `buttonHeart`. |
 | `disabled` | boolean                                             | no       | `false`   | Greys out, blocks interaction.                     |
 | `loading`  | boolean                                             | no       | `false`   | Shows spinner, blocks interaction. Label remains visible. |
 
@@ -120,6 +122,5 @@ The CSS spinner animation translates to `Animated.loop(Animated.timing(rotation,
 ## Out of scope
 
 - Icon-only buttons. Use `icon-button` atom.
-- Buttons with both icon and label. Add `--with-icon` modifier in v1.2 if needed.
 - Button groups (segmented controls). Different concern; future `segmented-control` atom.
 - Link buttons (visually a button, semantically a link). Use a regular `<a>` styled with the button class — but this should be rare; prefer separating navigation from action.

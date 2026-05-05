@@ -79,3 +79,39 @@
   pointer-events: none;
   background: var(--color-ink-50);
 }
+
+/* === Variant: line field (auth wizard) === */
+.input-card--line,
+.auth-line-field {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.auth-line-field__control {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) 0 9px;
+  border-bottom: var(--border-width-thin) solid var(--color-ink-300);
+}
+
+.input-card--line .input-card__label,
+.auth-line-field .input-card__label {
+  color: var(--color-ink-300);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-none);
+  letter-spacing: var(--letter-spacing-caps);
+}
+
+.input-card--line .input-card__input,
+.auth-line-field .input-card__input {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--spacing-3xl);
+  color: var(--color-ink-700);
+}

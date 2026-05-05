@@ -50,6 +50,9 @@ function renderCurrentScreen(isBack = false) {
     latestSameScreen.innerHTML = renderFn();
     // Keep only one instance of this screen to prevent stacked duplicates.
     sameScreenNodes.slice(0, -1).forEach(s => s.remove());
+    if (typeof setupProductHeroGallery === 'function') {
+      requestAnimationFrame(() => setupProductHeroGallery());
+    }
     return;
   }
 
@@ -81,8 +84,13 @@ function renderCurrentScreen(isBack = false) {
     });
   });
 
-  // Start countdown if on confirmed screen
+  // Countdown should run only on confirmed screen.
   if (state.currentScreen === 'confirmed') {
     startCountdown();
+  } else if (typeof stopCountdown === 'function') {
+    stopCountdown();
+  }
+  if (typeof setupProductHeroGallery === 'function') {
+    requestAnimationFrame(() => setupProductHeroGallery());
   }
 }

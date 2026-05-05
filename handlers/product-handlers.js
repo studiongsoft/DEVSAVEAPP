@@ -52,12 +52,23 @@ function selectColor(color) {
   }
 }
 
-function expandDesc() {
-  const desc = document.getElementById('product-desc');
+function toggleProductDesc() {
+  const preview = document.getElementById('product-desc-preview');
+  const full = document.getElementById('product-desc-full');
   const btn = document.getElementById('read-more-btn');
-  if (desc && state.selectedProduct) {
-    desc.innerHTML = state.selectedProduct.description;
-    if (btn) btn.remove();
+  if (!preview || !full || !btn) return;
+
+  const expanded = btn.getAttribute('aria-expanded') === 'true';
+  if (expanded) {
+    preview.hidden = false;
+    full.hidden = true;
+    btn.textContent = 'Read more';
+    btn.setAttribute('aria-expanded', 'false');
+  } else {
+    preview.hidden = true;
+    full.hidden = false;
+    btn.textContent = 'Read less';
+    btn.setAttribute('aria-expanded', 'true');
   }
 }
 

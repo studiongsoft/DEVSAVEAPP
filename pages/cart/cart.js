@@ -7,7 +7,7 @@ function renderCartScreen() {
 
   return `
   ${headerHTML(true)}
-  <div class="screen-content">
+  <div class="screen-content cart-screen--figma">
     <div class="section-header">
       <h1 class="section-title">Cart</h1>
       <p class="section-subtitle">${count ? `${count} item${count === 1 ? '' : 's'} — status and next steps are shown for each line.` : 'Add products from search, then review everything here.'}</p>

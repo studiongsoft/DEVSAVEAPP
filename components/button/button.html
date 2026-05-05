@@ -2,11 +2,17 @@
      button.html — visual reference fragment for Button atom
      ============================================================================ -->
 
-<!-- variant: primary, size: md (default) -->
-<button type="button" class="button button--primary button--md">{LABEL}</button>
+<!-- variant: primary/main, size: md (default) -->
+<button type="button" class="button button--primary button--md">
+  <span class="app-icon" aria-hidden="true"><!-- icon: buttonStore --></span>
+  <span class="button__label">Choose store to reserve</span>
+</button>
 
 <!-- variant: secondary, size: md -->
-<button type="button" class="button button--secondary button--md">{LABEL}</button>
+<button type="button" class="button button--secondary button--md">
+  <span class="app-icon" aria-hidden="true"><!-- icon: buttonHeart --></span>
+  <span class="button__label">Save to favorites</span>
+</button>
 
 <!-- variant: ghost, size: md -->
 <button type="button" class="button button--ghost button--md">{LABEL}</button>

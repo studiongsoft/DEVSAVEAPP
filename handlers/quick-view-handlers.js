@@ -37,7 +37,7 @@ function renderQuickViewDrawer() {
     ? `<p class="quick-view__offer"><strong>${escapeHtml(offer.discount)}</strong> ${escapeHtml(offer.discountType)}</p>`
     : '';
 
-  const addCartBtn = `<button type="button" class="btn btn-secondary button button--block quick-view__btn" data-action="add-to-cart-from-quick-view">Add to cart</button>`;
+  const addCartBtn = `<button type="button" class="btn btn-secondary button button--block quick-view__btn quick-view__btn--with-add" data-action="add-to-cart-from-quick-view">${renderIcon('add', 'app-icon quick-view__add-glyph')}Add to cart</button>`;
 
   const saveDisabled = !sel.size;
   const saveBtn = `<button type="button" class="btn btn-primary button button--primary button--block quick-view__btn quick-view__btn--save${saveDisabled ? ' disabled' : ''}"

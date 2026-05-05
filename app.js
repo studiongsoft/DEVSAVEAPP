@@ -53,7 +53,8 @@ function init() {
     openCartLinePickup,
     openCartLineReservationStatus,
     startReservationFlowWithCartLine,
-    expandDesc,
+    toggleProductDesc,
+    scrollProductGalleryTo,
     showSizeRequired,
     // Store & Reservation
     selectStore,
@@ -172,7 +173,8 @@ function handleDelegatedClick(event) {
     'close-size-chart': () => closeSizeChartOverlay(),
     'close-size-chart-overlay': () => closeSizeChartOverlay(),
     'feed-size-rail-scroll': () => scrollFeedSizeRail(actionEl.dataset.productId, actionEl.dataset.scrollDir),
-    'expand-desc': () => expandDesc(),
+    'product-gallery-dot': () => scrollProductGalleryTo(Number(actionEl.dataset.galleryIndex)),
+    'toggle-desc': () => toggleProductDesc(),
     'show-size-required': () => showSizeRequired(),
     'reservation-flow': () => startReservationFlowWithCartLine(actionEl.dataset.reservationAction),
     'select-store': () => selectStore(storeId),
@@ -203,6 +205,10 @@ function handleDelegatedInput(event) {
     setLoginField(inputEl.dataset.field, inputEl.value);
   } else if (inputEl.dataset.scope === 'signup') {
     setSignupField(inputEl.dataset.field, inputEl.value);
+  } else if (inputEl.dataset.scope === 'search' && inputEl.dataset.field === 'query') {
+    state.searchQuery = inputEl.value;
+  } else if (inputEl.dataset.scope === 'search' && inputEl.dataset.field === 'price-max') {
+    state.priceMax = inputEl.value;
   }
 }
 

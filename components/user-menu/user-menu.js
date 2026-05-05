@@ -4,17 +4,19 @@
 
 function renderUserMenuAction({ action, icon, title, subtitle }) {
   return `
-  <button class="user-menu-action click-layer" data-action="${action}">
-    <span class="user-menu-action-icon">${icon}</span>
-    <span>
-      <strong>${title}</strong>
-      <small>${subtitle}</small>
-    </span>
+  <button class="user-menu-action btn btn-secondary button button--secondary button--block click-layer" data-action="${action}" aria-label="${title}">
+    <span class="button__label">${title}</span>
   </button>`;
 }
 
 function renderUserMenu({ profile, isLoggedIn }) {
   const initials = isLoggedIn && profile.email ? profile.email.slice(0, 1).toUpperCase() : 'S';
+  const userVisual = isLoggedIn
+    ? `<div class="user-avatar">${initials}</div>`
+    : `
+      <div class="user-menu-brand-icon" aria-hidden="true">
+        <img src="assets/images/Brand Icons.svg" alt="">
+      </div>`;
   const actions = isLoggedIn
     ? [
         renderUserMenuAction({
@@ -44,7 +46,7 @@ function renderUserMenu({ profile, isLoggedIn }) {
     <div class="user-menu-drawer" role="dialog" aria-modal="true" aria-label="User menu">
       <div class="user-menu-handle"></div>
       <div class="user-menu-header">
-        <div class="user-avatar">${initials}</div>
+        ${userVisual}
         <div class="user-menu-profile">
           <p class="user-menu-name">${isLoggedIn ? profile.email : 'Guest user'}</p>
           <p class="user-menu-meta">${isLoggedIn ? `${profile.phone} · ${profile.gender}, ${profile.age}` : 'Log in or create a user to SAVE items from your cart'}</p>

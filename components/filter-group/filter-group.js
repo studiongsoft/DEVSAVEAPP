@@ -10,6 +10,35 @@ function renderFilterGroup({ label, optionsHtml, className = '' }) {
   </div>`;
 }
 
+function renderFilterChip({
+  label,
+  value,
+  active,
+  action,
+  dataName,
+  className = '',
+  role = '',
+  ariaChecked = null,
+  ariaPressed = null,
+  icon = '',
+}) {
+  const labelSafe = escapeHtml(label);
+  const valueSafe = escapeHtml(value);
+  const roleAttr = role ? ` role="${role}"` : '';
+  const checkedAttr = ariaChecked == null ? '' : ` aria-checked="${ariaChecked}"`;
+  const pressed = ariaPressed == null ? active : ariaPressed;
+
+  return `
+      <button type="button"
+              class="filter-opt chip chip--filter chip--sm${active ? ' selected chip--active' : ''}${className ? ` ${className}` : ''}"
+              data-action="${action}"
+              data-${dataName}="${valueSafe}"
+              aria-label="${labelSafe}"
+              aria-pressed="${pressed}"${roleAttr}${checkedAttr}>
+        ${icon ? `${icon} ` : ''}${labelSafe}
+      </button>`;
+}
+
 function renderChipOptions({ options, isActive, action, dataName, getLabel = item => item }) {
   return `
   <div class="filter-options">
@@ -17,13 +46,7 @@ function renderChipOptions({ options, isActive, action, dataName, getLabel = ite
       const value = typeof option === 'object' ? option.value : option;
       const label = getLabel(option);
       const active = isActive(value);
-      return `
-      <button class="filter-opt chip chip--sm${active ? ' selected chip--active' : ''}"
-              data-action="${action}"
-              data-${dataName}="${value}"
-              aria-label="${label}" aria-pressed="${active}">
-        ${label}
-      </button>`;
+      return renderFilterChip({ label, value, active, action, dataName });
     }).join('')}
   </div>`;
 }

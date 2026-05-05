@@ -36,19 +36,21 @@ function renderSearchRadiusRowInnerHTML(opts) {
   const inputId = opts.inputId;
   const km = Number(state.radiusKm);
   const customActive = isCustomSearchRadius(km);
-  const presetsHtml = RADIUS_PRESET_KM.map(r => `
-    <button type="button"
-      class="filter-opt chip chip--sm${km === r ? ' selected chip--active' : ''}"
-      data-action="select-radius"
-      data-radius="${r}"
-      aria-pressed="${km === r}"
-      aria-label="${r} km">${r} km</button>`).join('');
-  const otherBtn = `
-    <button type="button"
-      class="filter-opt chip chip--sm${customActive ? ' selected chip--active' : ''}"
-      data-action="select-radius-other"
-      aria-pressed="${customActive}"
-      aria-label="Custom radius, enter kilometers">Other</button>`;
+  const presetsHtml = RADIUS_PRESET_KM.map(r => renderFilterChip({
+    label: `${r} km`,
+    value: r,
+    active: km === r,
+    action: 'select-radius',
+    dataName: 'radius',
+  })).join('');
+  const otherBtn = renderFilterChip({
+    label: 'Other',
+    value: 'other',
+    active: customActive,
+    action: 'select-radius-other',
+    dataName: 'radius',
+    ariaPressed: customActive,
+  });
   const customField = customActive ? `
     <span class="search-radius-custom-wrap">
       <input type="number" class="search-radius-custom-input" id="${inputId}"
@@ -123,8 +125,15 @@ window.createProductPlaceholder = createProductPlaceholder;
 
 let countdownInterval = null;
 
+function stopCountdown() {
+  if (countdownInterval) {
+    clearInterval(countdownInterval);
+    countdownInterval = null;
+  }
+}
+
 function startCountdown() {
-  if (countdownInterval) clearInterval(countdownInterval);
+  stopCountdown();
   let secondsLeft = 3540; // 59 minutes
 
   function updateCountdown() {

@@ -25,3 +25,31 @@ function renderOfferCard(offer) {
     </div>
   </div>`;
 }
+
+function renderProductSpecialOffersPanel(product, offer) {
+  if (!offer) return '';
+
+  const brand = escapeHtml(offer.brand || product.brand);
+  const imageSrc = offer.imageSrc || product.offerImageSrc || 'assets/images/dress_4_product.png';
+  const location = offer.store || `${product.brand} | Nearby store`;
+  const discountText = `${escapeHtml(offer.discount)} ${escapeHtml(offer.discountLabel || offer.discountType || 'OFF')}`;
+
+  return `
+  <section class="product-special-offer" aria-label="Special offer for ${brand}">
+    <div class="product-special-offer__image-wrap" aria-hidden="true">
+      <img class="product-special-offer__image" src="${imageSrc}" alt="">
+    </div>
+    <img class="product-special-offer__heart" src="assets/icons/vuesax/linear/mini heart.svg" alt="" aria-hidden="true" width="162" height="201">
+    <div class="product-special-offer__content">
+      <p class="product-special-offer__brand">${brand}</p>
+      <h2 class="product-special-offer__title">
+        <span>Special</span>
+        <em>Offers</em>
+      </h2>
+      <div class="product-special-offer__divider" aria-hidden="true"></div>
+      <p class="product-special-offer__discount">${discountText}</p>
+      <p class="product-special-offer__copy">Available for pickup visitors @${escapeHtml(location)}</p>
+      <p class="product-special-offer__expiry">Expires: ${escapeHtml(offer.validUntil)}</p>
+    </div>
+  </section>`;
+}

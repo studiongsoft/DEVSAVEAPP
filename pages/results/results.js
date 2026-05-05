@@ -28,7 +28,7 @@ function renderResults() {
       ? ` data-filter-value="${escapeHtml(String(chip.filterValue))}"`
       : '';
     return `
-        <div class="chip filter-active" role="listitem">
+        <div class="chip chip--filter filter-active results-filter-chip" role="listitem">
           ${labelSafe}
           <button type="button" class="chip-remove" data-action="remove-results-filter" data-filter-type="${chip.type}"${valueAttr} aria-label="Remove filter ${labelSafe}">✕</button>
         </div>`;
@@ -49,21 +49,26 @@ function renderResults() {
   const feedMod = isGrid ? ' product-feed--grid' : '';
 
   const sortVal = state.resultsSort || 'best';
-  const sortSel = (value, label) =>
-    `<option value="${value}"${sortVal === value ? ' selected' : ''}>${label}</option>`;
+  const sortOptions = [
+    { value: 'best', label: 'Best match' },
+    { value: 'closest', label: 'Closest' },
+    { value: 'price', label: 'Price ↑' },
+  ];
+  const currentSortLabel = (sortOptions.find(opt => opt.value === sortVal) || sortOptions[0]).label;
 
-  const iconList = `<svg class="results-toolbar__glyph" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="3.25" rx="1" fill="currentColor"/><rect x="4" y="14.75" width="16" height="3.25" rx="1" fill="currentColor"/></svg>`;
-  const iconGrid = `<svg class="results-toolbar__glyph" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1" fill="currentColor"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1" fill="currentColor"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1" fill="currentColor"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1" fill="currentColor"/></svg>`;
-  const chevronDown = `<svg class="results-toolbar__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const iconList = '<span class="results-toolbar__view-icon results-toolbar__view-icon--list" aria-hidden="true"></span>';
+  const iconGrid = '<span class="results-toolbar__view-icon results-toolbar__view-icon--grid" aria-hidden="true"></span>';
+  const chevronDown = `<svg class="results-toolbar__chevron" width="8" height="5" viewBox="0 0 8 5" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1 1l3 3 3-3" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const filterIcon = icons.filter;
 
   const listHtml = !filtered.length
     ? `
     <div class="section-block">
       ${renderEmptyState({
-        icon: icons.search,
+        icon: '<img class="app-icon" src="assets/icons/vuesax/linear/Property 1=Search.svg" alt="" aria-hidden="true">',
         title: 'No items match',
         subtitle: 'Try removing a filter or edit your search.',
-        className: 'empty-state-offset',
+        className: 'empty-state-offset empty-state-icon-original-size',
         actions: [
           { className: 'btn btn-primary', attrs: { 'data-action': 'navigate', 'data-screen': 'search' }, ariaLabel: 'Edit search', label: 'Edit search' },
         ],
@@ -89,15 +94,15 @@ function renderResults() {
   return `
   ${headerHTML(true)}
 
+  <div class="results-top-panel">
   <!-- Query bar -->
-  <div class="query-bar">
+  <div class="query-bar results-query-bar">
     <div class="query-info">
       <span class="query-count">${filtered.length} items found within ${state.radiusKm} km</span>
       <div class="query-info-actions">
         <button type="button" class="query-filter" data-action="navigate" data-screen="search" aria-label="Edit filters" title="Filters">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6h16M8 12h8M10 18h10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><circle cx="18" cy="6" r="2" fill="currentColor"/><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="7" cy="18" r="2" fill="currentColor"/></svg>
+          ${filterIcon}
         </button>
-        <button class="query-edit" data-action="navigate" data-screen="search" aria-label="Edit search">Edit search</button>
       </div>
     </div>
     <div class="chips-row" role="list" aria-label="Active filters">
@@ -106,16 +111,26 @@ function renderResults() {
   </div>
 
   <!-- Sort + view (toolbar) — English only; filter chips live in query bar + Edit search -->
-  <div class="results-toolbar" lang="en" translate="no">
+  <div class="results-toolbar results-toolbar--figma" lang="en" translate="no">
     <div class="results-toolbar__sort">
-      <label class="results-toolbar__sort-box" for="results-sort-select">
-        ${chevronDown}
-        <select id="results-sort-select" class="results-toolbar__sort-select" aria-label="Sort results by">
-          ${sortSel('best', 'Best match')}
-          ${sortSel('closest', 'Closest')}
-          ${sortSel('price', 'Price ↑')}
-        </select>
-      </label>
+      <details class="results-sort-dropdown">
+        <summary class="results-toolbar__sort-box" aria-label="Sort results by">
+          <span class="results-toolbar__sort-select">${currentSortLabel}</span>
+          ${chevronDown}
+        </summary>
+        <div class="results-sort-dropdown__menu" role="listbox" aria-label="Sort results by">
+          ${sortOptions.map(opt => `
+            <button type="button"
+              class="results-sort-dropdown__option${opt.value === sortVal ? ' results-sort-dropdown__option--active' : ''}"
+              data-action="set-sort"
+              data-sort="${opt.value}"
+              role="option"
+              aria-selected="${opt.value === sortVal}">
+              ${opt.label}
+            </button>
+          `).join('')}
+        </div>
+      </details>
     </div>
 
     <div class="results-toolbar__view" role="group" aria-label="Results layout">
@@ -136,6 +151,7 @@ function renderResults() {
         ${iconGrid}
       </button>
     </div>
+  </div>
   </div>
 
   <div class="screen-content">

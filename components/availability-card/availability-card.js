@@ -39,3 +39,29 @@ function renderAvailabilityCard({ product, singleStoreOnly, primaryStore }) {
     <p class="availability-card__updated">Updated 12 min ago</p>
   </div>`;
 }
+
+function renderProductAvailabilityPanel({ product, singleStoreOnly, primaryStore }) {
+  const availabilityText = singleStoreOnly ? '1 store within 2 km' : `${product.storeCount} stores within 2 km`;
+  const selectedSize = state.selectedSize || product.sizes?.[0] || '';
+  const storeCountLabel = singleStoreOnly ? '1 Store' : `${product.storeCount} Stores`;
+  const closestDistance = singleStoreOnly ? primaryStore.distance : product.nearestDist;
+
+  return `
+  <section class="product-availability-panel" id="avail-block" aria-label="Product availability">
+    <div class="product-availability-panel__background" aria-hidden="true"></div>
+    <div class="product-availability-panel__eyebrow">Availability</div>
+    <p class="product-availability-panel__summary">${availabilityText}</p>
+    <div class="product-availability-panel__content">
+      <div class="product-availability-panel__metric">
+        <span class="product-availability-panel__label">Selected size (${escapeHtml(selectedSize)})<br>available at</span>
+        <strong>${storeCountLabel}</strong>
+      </div>
+      <div class="product-availability-panel__divider" aria-hidden="true"></div>
+      <div class="product-availability-panel__metric product-availability-panel__metric--right">
+        <span class="product-availability-panel__label">Closest store</span>
+        <strong>${escapeHtml(closestDistance)}</strong>
+        <span class="product-availability-panel__label">away</span>
+      </div>
+    </div>
+  </section>`;
+}

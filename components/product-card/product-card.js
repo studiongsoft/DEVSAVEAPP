@@ -52,7 +52,7 @@ function renderFeedColorSwatches(product, sel) {
           class="product-card__feed-swatch product-card__feed-swatch--more"
           data-action="toggle-feed-swatches"
           data-product-id="${product.id}"
-          aria-label="More colors for ${escapeHtml(product.name)}">+</button>`
+          aria-label="More colors for ${escapeHtml(product.name)}">${renderIcon('add', 'app-icon product-card__feed-swatch-more-glyph')}</button>`
       : overflow && expanded
         ? `<button type="button"
             class="product-card__feed-swatch product-card__feed-swatch--more"
@@ -63,6 +63,14 @@ function renderFeedColorSwatches(product, sel) {
 
   return `<div class="product-card__feed-swatches" role="group" aria-label="Colors">
     ${swatchButtons}${moreBtn}
+  </div>`;
+}
+
+function renderFeedProductMeta(product) {
+  return `<div class="product-card__feed-meta">
+    <span><strong>${product.storeCount}</strong> Stores</span>
+    <span class="product-card__feed-dot" aria-hidden="true"></span>
+    <span>${escapeHtml(product.nearestDist)}</span>
   </div>`;
 }
 
@@ -98,16 +106,12 @@ function renderProductCard(product) {
   const sizes = product.sizes || [];
   const sizeRailHTML = sizes.length
     ? `
-      <div class="product-card__size-rail" aria-label="Add to cart: pick size, then +">
-        <button type="button" class="product-card__rail-add"
-          data-action="add-to-cart-from-feed"
-          data-product-id="${product.id}"
-          aria-label="Add to cart: ${nameSafe}">+</button>
+      <div class="product-card__size-rail" aria-label="Choose size">
         <button type="button" class="product-card__rail-scroll product-card__rail-scroll--up"
           data-action="feed-size-rail-scroll"
           data-product-id="${product.id}"
           data-scroll-dir="-1"
-          aria-label="Scroll sizes up">▲</button>
+          aria-label="Scroll sizes up">⌃</button>
         <div class="product-card__rail-sizes" id="feed-size-rail-${product.id}">
           ${sizes.map(size => {
             const active = sel.size === size;
@@ -123,33 +127,61 @@ function renderProductCard(product) {
           data-action="feed-size-rail-scroll"
           data-product-id="${product.id}"
           data-scroll-dir="1"
-          aria-label="Scroll sizes down">▼</button>
+          aria-label="Scroll sizes down">⌄</button>
       </div>`
     : '';
 
   const swatchesHTML = renderFeedColorSwatches(product, sel);
 
-  const priceRowHTML = `
-    <div class="product-card__feed-price-row">
-      ${compareAt != null ? `<span class="product-card__feed-price-was" aria-hidden="false">$${compareAt}</span>` : '<span></span>'}
-      <span class="product-card__feed-price-now">$${product.price}</span>
+  const actionStackHTML = `
+    <div class="product-card__feed-actions" aria-label="Product actions">
+      <button type="button" class="product-card__feed-action product-card__feed-action--save"
+        data-action="feed-start-save"
+        data-product-id="${product.id}"
+        aria-label="SAVE ${nameSafe} at a store">${icons.store}</button>
+      <button type="button" class="product-card__feed-action product-card__feed-action--add"
+        data-action="add-to-cart-from-feed"
+        data-product-id="${product.id}"
+        aria-label="Add ${nameSafe} to cart">${renderIcon('add', 'app-icon product-card__plus-icon')}</button>
     </div>`;
 
-  const saveButtonHTML = `
-    <button type="button" class="btn btn-primary product-card__feed-save"
-      data-action="feed-start-save"
+  const gridAddHTML = `
+    <button type="button" class="product-card__grid-add"
+      data-action="add-to-cart-from-feed"
       data-product-id="${product.id}"
-      aria-label="SAVE ${nameSafe} at a store">SAVE</button>`;
+      aria-label="Add ${nameSafe} to cart">${renderIcon('add', 'app-icon product-card__plus-icon')}</button>`;
 
-  const overlayHTML = `
-    <div class="product-card__feed-overlay">
-      <div class="product-card__feed-overlay-top">
-        <div class="product-card__feed-overlay-brand">
-          <span class="product-card__feed-avatar product-card__feed-avatar--on-image" aria-hidden="true">${brandInitial}</span>
-          <span class="product-card__feed-brand-name">${brandSafe}</span>
-        </div>
-        ${matchPctHTML}
+  const listOverlayHTML = `
+    <div class="product-card__list-overlay">
+      <div class="product-card__list-copy">
+        <p class="product-card__list-brand">${brandSafe}</p>
+        <h3 class="product-card__list-title">${nameSafe}</h3>
+        <p class="product-card__list-price">$${product.price}</p>
       </div>
+      <div class="product-card__list-side">
+        ${swatchesHTML}
+        ${renderFeedProductMeta(product)}
+      </div>
+    </div>`;
+
+  const gridFooterHTML = `
+    <div class="product-card__feed-footer">
+      <div class="product-card__grid-heading">
+        <p class="product-card__feed-brand-name">${brandSafe}</p>
+        ${gridAddHTML}
+      </div>
+      <h3 class="product-card__feed-title">${nameSafe}</h3>
+      <p class="product-card__feed-price-now">$${product.price}</p>
+      ${swatchesHTML}
+      <div class="product-card__grid-bottom">
+        ${renderFeedProductMeta(product)}
+        <button type="button" class="product-card__grid-save"
+          data-action="feed-start-save"
+          data-product-id="${product.id}"
+          aria-label="SAVE ${nameSafe} at a store">${icons.store}</button>
+      </div>
+      ${compareAt != null ? `<span class="product-card__feed-price-was" aria-hidden="false">$${compareAt}</span>` : ''}
+      ${offerLine}
     </div>`;
 
   return `
@@ -157,26 +189,17 @@ function renderProductCard(product) {
     <div class="product-card__feed-media-wrap">
       <div class="product-card__media product-card__media--feed">
         ${mediaInner}
-        ${overlayHTML}
+        ${listOverlayHTML}
         <button type="button" class="product-card__media-hit"
                 data-action="open-product"
                 data-product-id="${product.id}"
                 aria-label="View full details: ${nameSafe}"></button>
         <div class="product-card__media-chrome">
           ${sizeRailHTML}
+          ${actionStackHTML}
         </div>
       </div>
     </div>
-    <div class="product-card__feed-footer">
-      <h3 class="product-card__feed-title">${nameSafe}</h3>
-      ${swatchesHTML}
-      ${priceRowHTML}
-      ${offerLine}
-      ${saveButtonHTML}
-      <p class="product-card__feed-stores">
-        ${icons.store}
-        <span>${product.storeCount} stores · ${escapeHtml(product.nearestDist)}</span>
-      </p>
-    </div>
+    ${gridFooterHTML}
   </article>`;
 }

@@ -9,11 +9,15 @@
   gap: var(--spacing-sm);
 
   font-family: var(--font-family-base);
+  font-size: var(--font-size-md);
   font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-normal);
+  letter-spacing: var(--letter-spacing-title);
+  text-transform: uppercase;
   white-space: nowrap;
 
   border: var(--border-width-thin) solid transparent;
-  border-radius: var(--radius-md);
+  border-radius: 0;
   cursor: pointer;
   transition: var(--transition-fast);
   user-select: none;
@@ -32,15 +36,13 @@
 }
 
 .button--md {
-  font-size: var(--font-size-base);
-  padding: var(--spacing-lg) var(--spacing-2xl);
-  min-height: var(--control-size-lg);
+  padding: 14px var(--spacing-2xl);
+  min-height: 49px;
 }
 
 .button--lg {
-  font-size: var(--font-size-md);
-  padding: var(--spacing-lg) var(--spacing-2xl);
-  min-height: var(--control-size-xl);
+  padding: 14px var(--spacing-2xl);
+  min-height: 49px;
 }
 
 /* === Variant modifiers === */
@@ -57,8 +59,9 @@
 
 .button--secondary {
   background: var(--color-surface-white);
-  color: var(--color-ink-900);
-  border-color: var(--color-ink-200);
+  color: var(--color-ink-500);
+  border-color: var(--color-ink-100);
+  font-weight: var(--font-weight-regular);
 }
 
 .button--secondary:hover {
@@ -118,6 +121,34 @@
 
 .button__label {
   display: inline-block;
+}
+
+.button .app-icon,
+.button svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.button--primary .app-icon {
+  filter: brightness(0) invert(1);
+}
+
+.button--primary svg {
+  color: var(--color-surface-white);
+}
+
+.button--primary svg [stroke] {
+  stroke: currentColor;
+}
+
+.button--primary svg [fill]:not([fill="none"]) {
+  fill: currentColor;
+}
+
+.button--secondary .app-icon,
+.button--ghost .app-icon {
+  filter: none;
 }
 
 @keyframes button-spin {

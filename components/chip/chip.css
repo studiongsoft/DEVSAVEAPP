@@ -63,6 +63,27 @@
   border-color: var(--color-ink-800);
 }
 
+/* === Variant: filter tag === */
+.chip--filter {
+  min-height: 32px;
+  padding: 7px 13px;
+  border-radius: 0;
+  border-color: var(--color-ink-100);
+  background: var(--color-surface-white);
+  color: var(--color-ink-700);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-chip);
+  line-height: var(--line-height-normal);
+  text-transform: uppercase;
+}
+
+.chip--filter.chip--active {
+  background: var(--color-surface-white);
+  border-color: var(--color-brand-primary);
+  color: var(--color-brand-primary);
+}
+
 /* === State: disabled === */
 .chip:disabled,
 .chip--disabled {

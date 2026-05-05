@@ -17,14 +17,13 @@ function renderSignup() {
   if (isEditMode) {
     return `
     ${headerHTML(true)}
-    <div class="screen-content signup-screen auth-screen">
+    <div class="screen-content signup-screen auth-screen auth-screen--figma">
       ${renderAuthHero({
-        badge: '✨ Save Club',
         title: 'Edit your profile',
         subtitle: 'Update your profile details in one form.',
       })}
 
-      <div class="signup-cards-wrap signup-step-panel auth-panel">
+      <div class="signup-cards-wrap signup-step-panel auth-panel auth-line-panel">
         ${renderAuthInput({ id: 'signup-email', label: 'Email', value: draft.email, scope: 'signup', field: 'email', type: 'email', placeholder: 'name@example.com', wrapperClass: 'signup-input-card', labelClass: 'signup-card-label', inputClass: 'signup-card-input' })}
         ${renderAuthInput({ id: 'signup-phone', label: 'Phone', value: draft.phone, scope: 'signup', field: 'phone', type: 'tel', placeholder: '+972-50-1234567', wrapperClass: 'signup-input-card', labelClass: 'signup-card-label', inputClass: 'signup-card-input' })}
         ${renderSignupChipGroup({ title: 'Gender', options: ['Female', 'Male', 'Non-binary', 'Prefer not to say'], field: 'gender', activeValue: draft.gender })}
@@ -33,32 +32,25 @@ function renderSignup() {
       </div>
 
       <p id="signup-error" class="form-error" role="alert"></p>
-      <div class="gap-spacer"></div>
-    </div>
-
-    ${renderBottomBar([
-      {
-        id: 'signup-submit-btn',
-        className: 'btn btn-primary button button--primary button--lg button--block',
-        attrs: { 'data-action': 'submit-signup' },
-        ariaLabel: 'Save profile',
-        label: 'Save profile',
-      },
-    ])}`;
+      <div class="auth-actions">
+        <button type="button" id="signup-submit-btn" class="btn btn-primary button button--primary button--lg button--block" data-action="submit-signup" aria-label="Save profile">
+          Save profile
+        </button>
+      </div>
+    </div>`;
   }
 
   return `
   ${headerHTML(true)}
-  <div class="screen-content signup-screen auth-screen">
+  <div class="screen-content signup-screen auth-screen auth-screen--figma">
     ${renderAuthHero({
-      badge: '✨ Save Club',
       title: isEditMode ? 'Edit your profile' : 'Create your account',
-      subtitle: isEditMode ? 'Update your saved profile details.' : (step === 1 ? 'Use the same account to SAVE items from your cart.' : 'Just two quick picks and you are done.'),
+      subtitle: isEditMode ? 'Update your saved profile details.' : (step === 1 ? 'We will save your favorites across devices.' : 'Just two quick picks and you are done.'),
       progress: renderSignupProgress(step),
     })}
 
     ${step === 1 ? `
-    <div class="signup-cards-wrap signup-step-panel auth-panel auth-panel--compact">
+    <div class="signup-cards-wrap signup-step-panel auth-panel auth-panel--compact auth-line-panel">
       ${renderAuthInput({ id: 'signup-email', label: 'Email', value: draft.email, scope: 'signup', field: 'email', type: 'email', placeholder: 'name@example.com', wrapperClass: 'signup-input-card', labelClass: 'signup-card-label', inputClass: 'signup-card-input' })}
       ${renderAuthInput({ id: 'signup-phone', label: 'Phone', value: draft.phone, scope: 'signup', field: 'phone', type: 'tel', placeholder: '+972-50-1234567', wrapperClass: 'signup-input-card', labelClass: 'signup-card-label', inputClass: 'signup-card-input' })}
       ${renderAuthInput({ id: 'signup-password', label: 'Password', value: draft.password, scope: 'signup', field: 'password', type: 'password', placeholder: 'At least 6 characters', wrapperClass: 'signup-input-card', labelClass: 'signup-card-label', inputClass: 'signup-card-input' })}
@@ -74,30 +66,17 @@ function renderSignup() {
 
       <p id="signup-error" class="form-error" role="alert"></p>
 
-    <div class="gap-spacer"></div>
-  </div>
-
-  ${renderBottomBar(step === 1 ? [
-    {
-      id: 'signup-next-btn',
-      className: 'btn btn-primary button button--primary button--lg button--block',
-      attrs: { 'data-action': 'signup-step-2' },
-      ariaLabel: 'Continue to profile details',
-      label: 'Continue',
-    },
-  ] : [
-    {
-      id: 'signup-submit-btn',
-      className: 'btn btn-primary button button--primary button--lg button--block',
-      attrs: { 'data-action': 'submit-signup' },
-      ariaLabel: isEditMode ? 'Save profile' : 'Complete registration',
-      label: isEditMode ? 'Save profile' : 'Complete registration',
-    },
-    {
-      className: 'btn btn-ghost btn-sm button button--ghost button--sm',
-      attrs: { 'data-action': 'set-signup-step', 'data-step': '1' },
-      ariaLabel: 'Back to contact details',
-      label: 'Back to details',
-    },
-  ])}`;
+    <div class="auth-actions">
+      ${step === 1 ? `
+      <button type="button" id="signup-next-btn" class="btn btn-primary button button--primary button--lg button--block" data-action="signup-step-2" aria-label="Continue to profile details">
+        Continue
+      </button>` : `
+      <button type="button" id="signup-submit-btn" class="btn btn-primary button button--primary button--lg button--block" data-action="submit-signup" aria-label="${isEditMode ? 'Save profile' : 'Complete registration'}">
+        ${isEditMode ? 'Save profile' : 'Complete registration'}
+      </button>
+      <button type="button" class="auth-switch-link" data-action="set-signup-step" data-step="1" aria-label="Back to contact details">
+        Back to details
+      </button>`}
+    </div>
+  </div>`;
 }

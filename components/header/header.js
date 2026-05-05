@@ -20,9 +20,9 @@ function getHeaderLocationAriaLabel() {
 }
 
 function logoHTML() {
-  return `<div class="header-logo" id="logo-btn" data-action="navigate" data-screen="search" role="button" aria-label="Save - Home">
-    <span class="logo-s">S</span><span class="logo-a1">a</span><span class="logo-v">v</span><span class="logo-e">e</span>
-  </div>`;
+  return `<button type="button" class="header-logo" id="logo-btn" data-action="navigate" data-screen="search" aria-label="Save - Home">
+    <img class="header-logo__img" src="assets/images/logosave.svg" alt="save">
+  </button>`;
 }
 
 function headerCartButtonHTML() {
@@ -30,7 +30,7 @@ function headerCartButtonHTML() {
   const label = n ? `Shopping cart, ${n} items` : 'Shopping cart';
   return `
   <button type="button" class="header-cart-btn icon-btn" data-action="open-cart" aria-label="${escapeHtml(label)}">
-    ${icons.cart}
+    <span class="header-cart-icon" aria-hidden="true"></span>
     ${n ? `<span class="header-cart-badge" aria-hidden="true">${n > 99 ? '99+' : n}</span>` : ''}
   </button>`;
 }
@@ -40,14 +40,17 @@ function headerHTML(showBack = false, transparent = false) {
   const locAria = escapeHtml(getHeaderLocationAriaLabel());
 
   return `
-  <header class="app-header${transparent ? ' transparent' : ''}">
+  <header class="app-header${showBack ? ' app-header--back' : ''}${transparent ? ' transparent' : ''}">
     <div class="header-inline-row">
       ${showBack ? `<button class="icon-btn header-back" data-action="back" aria-label="Go back" id="back-btn">${icons.back}</button>` : ''}
       ${logoHTML()}
     </div>
     <div class="header-actions">
       <button type="button" class="location-chip" id="location-chip" data-action="open-location-picker" aria-label="${locAria}">
-        <span class="loc-dot"></span>
+        <svg class="location-chip__pin" width="10" height="12" viewBox="0 0 10 12" fill="none" aria-hidden="true" focusable="false">
+          <path d="M5 0.75C2.76 0.75 0.95 2.56 0.95 4.8C0.95 7.7 5 11.25 5 11.25C5 11.25 9.05 7.7 9.05 4.8C9.05 2.56 7.24 0.75 5 0.75Z" fill="currentColor"/>
+          <circle cx="5" cy="4.8" r="1.35" fill="white"/>
+        </svg>
         <span>${locTitle}</span>
       </button>
       ${headerCartButtonHTML()}
@@ -80,13 +83,13 @@ function renderLocationPicker() {
         <p class="filter-label">Location</p>
         <div class="filter-options search-location-mode" role="radiogroup" aria-label="Search location type">
           <button type="button"
-            class="filter-opt chip chip--sm${mode === 'current' ? ' selected chip--active' : ''}"
+            class="filter-opt chip chip--filter chip--sm${mode === 'current' ? ' selected chip--active' : ''}"
             data-action="select-search-location-mode"
             data-location-mode="current"
             aria-pressed="${mode === 'current'}"
             aria-label="Around my device location">${icons.location} My location</button>
           <button type="button"
-            class="filter-opt chip chip--sm${mode === 'address' ? ' selected chip--active' : ''}"
+            class="filter-opt chip chip--filter chip--sm${mode === 'address' ? ' selected chip--active' : ''}"
             data-action="select-search-location-mode"
             data-location-mode="address"
             aria-pressed="${mode === 'address'}"
