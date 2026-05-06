@@ -1,0 +1,149 @@
+
+/* ============================================
+   OFFER CARD
+   ============================================ */
+.offer-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: var(--border-width-thin) solid var(--ink-100);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.offer-card:hover {
+  border-color: var(--ink-200);
+  box-shadow: var(--shadow-sm);
+}
+
+.offer-card.selected-offer {
+  border-color: var(--save-red);
+  background: rgba(232, 40, 26, 0.02);
+}
+
+.offer-discount {
+  text-align: center;
+  flex-shrink: 0;
+  width: var(--dimension-60);
+}
+
+.offer-discount-value {
+  font-size: var(--dimension-22);
+  font-weight: 800;
+  color: var(--save-red);
+  line-height: var(--line-height-none);
+}
+
+.offer-discount-label {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--save-red);
+  text-transform: uppercase;
+  letter-spacing: var(--dimension-0-5);
+}
+
+.offer-info {
+  flex: 1;
+}
+
+.offer-store {
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  color: var(--ink-900);
+}
+
+.offer-expires {
+  font-size: var(--font-size-sm);
+  color: var(--ink-400);
+  margin-top: var(--spacing-sm);
+}
+
+.offer-logo {
+  width: var(--control-size-lg);
+  height: var(--control-size-lg);
+  border-radius: var(--radius-md);
+  background: var(--ink-50);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  color: var(--ink-600);
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* Handoff OfferCard composition */
+.offer-card--used {
+  opacity: var(--opacity-deemphasized);
+}
+
+.offer-card--used:hover {
+  transform: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.offer-card__discount {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--spacing-6xl);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  background: var(--color-brand-primary-a08);
+  border-radius: var(--radius-md);
+}
+
+.offer-card__discount-value {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-heavy);
+  color: var(--color-brand-primary);
+  line-height: var(--line-height-tight);
+}
+
+.offer-card__discount-label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-brand-primary);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+  margin-top: var(--spacing-sm);
+}
+
+.offer-card__info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  min-width: 0;
+}
+
+.offer-card__store {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-ink-900);
+}
+
+.offer-card__expires {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-ink-400);
+}
+
+.offer-card__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--spacing-sm);
+}
+
+.offer-card__brand {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-ink-500);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wider);
+}

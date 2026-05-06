@@ -1,0 +1,141 @@
+
+/* ============================================
+   APP HEADER
+   ============================================ */
+.app-header {
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-6);
+  background: var(--white);
+  border-bottom: var(--border-width-thin) solid var(--ink-100);
+  position: relative;
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+.app-header.transparent {
+  background: transparent;
+  border-bottom: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.header-logo {
+  font-family: var(--font-base);
+  font-size: var(--dimension-26);
+  font-weight: 800;
+  letter-spacing: var(--dimension-neg-1);
+  cursor: pointer;
+  user-select: none;
+}
+
+.header-logo .logo-s {
+  color: var(--save-red);
+}
+.header-logo .logo-a1 {
+  color: var(--ink-900);
+}
+.header-logo .logo-v {
+  color: var(--ink-300);
+}
+.header-logo .logo-e {
+  color: var(--ink-900);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.icon-btn {
+  width: var(--control-size-md);
+  height: var(--control-size-md);
+  border-radius: var(--radius-full);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-700);
+  transition: background var(--transition-fast), color var(--transition-fast);
+  position: relative;
+}
+
+.icon-btn:hover,
+.icon-btn:active {
+  background: var(--ink-50);
+  color: var(--save-red);
+}
+
+.app-icon {
+  display: inline-block;
+  width: var(--dimension-22);
+  height: var(--dimension-22);
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.icon-btn svg,
+.icon-btn .app-icon {
+  width: var(--dimension-22);
+  height: var(--dimension-22);
+}
+
+.header-back {
+  margin-left: var(--dimension-neg-8);
+}
+
+.location-chip {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-sm);
+  border-radius: var(--radius-full);
+  background: var(--ink-50);
+  font-size: var(--dimension-13);
+  font-weight: 500;
+  color: var(--ink-600);
+  cursor: pointer;
+  white-space: nowrap;
+  max-width: var(--dimension-130);
+  overflow: hidden;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+  text-align: left;
+}
+
+.location-chip:hover {
+  background: var(--ink-100);
+}
+
+.location-chip:focus-visible {
+  box-shadow: 0 0 0 var(--border-width-thick) rgba(232, 40, 26, 0.35);
+}
+
+.location-chip .loc-dot {
+  width: var(--dimension-7);
+  height: var(--dimension-7);
+  border-radius: 50%;
+  background: var(--save-red);
+  flex-shrink: 0;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.3); }
+}
+
+.location-chip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

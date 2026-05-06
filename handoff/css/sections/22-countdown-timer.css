@@ -1,0 +1,31 @@
+
+/* ============================================
+   COUNTDOWN TIMER
+   ============================================ */
+.countdown-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: rgba(232, 40, 26, 0.05);
+  border-radius: var(--radius-lg);
+  margin: 0 var(--space-6);
+}
+
+.countdown-icon {
+  color: var(--save-red);
+  width: var(--spacing-xl);
+  height: var(--spacing-xl);
+}
+
+.countdown-text {
+  font-size: var(--font-size-body);
+  font-weight: 700;
+  color: var(--save-red);
+}
+
+.countdown-label {
+  font-size: var(--dimension-13);
+  color: var(--ink-400);
+}

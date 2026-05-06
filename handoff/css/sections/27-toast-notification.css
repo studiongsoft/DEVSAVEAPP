@@ -1,0 +1,28 @@
+
+/* ============================================
+   TOAST NOTIFICATION
+   ============================================ */
+.toast {
+  position: fixed;
+  bottom: calc(var(--space-8) + var(--bottom-safe));
+  left: 50%;
+  transform: translateX(-50%) translateY(var(--spacing-xl));
+  background: var(--ink-800);
+  color: var(--white);
+  padding: var(--spacing-lg) var(--spacing-2xl);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all var(--transition-base);
+  z-index: 9999;
+  max-width: calc(var(--layout-viewport-full-width) - var(--control-size-md));
+  text-align: center;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}

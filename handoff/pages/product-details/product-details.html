@@ -1,0 +1,45 @@
+<!--
+  product-details.html — Full product view (sheet or screen); composition-heavy.
+-->
+<!-- slot: header show-back="true" -->
+<div class="screen-content product-detail-scroll">
+  <div class="product-hero">
+    <div class="product-hero-slider">
+      <div class="product-hero-track" tabindex="0" aria-label="Product photos, swipe or use dots">
+        <div class="product-hero-slide" role="group" aria-roledescription="slide" aria-label="Photo 1 of 1">
+          <img src="assets/images/black_dress.png" alt="{PRODUCT_NAME}" class="product-hero-img">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-detail-body">
+    <p class="product-detail-brand">{BRAND}</p>
+    <h1 class="product-detail-title">{PRODUCT_NAME}</h1>
+    <p class="product-detail-price">${PRICE}</p>
+
+    <!-- slot: offer-card when offer exists -->
+
+    <!-- slot: availability-card -->
+
+    <div class="product-detail-section">
+      <p class="filter-label">Size</p>
+      <div class="size-chip-row" role="listbox" aria-label="Choose size">
+        <!-- slot: size chip foreach size in product.sizes -->
+      </div>
+    </div>
+
+    <div class="product-detail-section">
+      <p class="filter-label">Color</p>
+      <div class="color-swatch-row">
+        <!-- slot: color swatch foreach color in product.colors -->
+      </div>
+    </div>
+
+    <div class="product-description-block">
+      <p class="product-description">{DESCRIPTION}</p>
+    </div>
+  </div>
+  <div class="gap-spacer"></div>
+</div>
+<!-- slot: bottom-bar primary-label="Add to cart" -->

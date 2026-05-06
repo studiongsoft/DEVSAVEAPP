@@ -1,0 +1,46 @@
+<!-- slot: header show-back="true" -->
+<div class="screen-content signup-screen auth-screen auth-screen--figma">
+  <div class="signup-hero auth-hero">
+    <div class="auth-brand-icon" aria-hidden="true">
+      <img src="assets/images/Brand Icons.svg" alt="">
+    </div>
+    <h1 class="section-title auth-title">Create your account</h1>
+    <p class="section-subtitle auth-subtitle">We will save your favorites across devices.</p>
+    <div class="signup-progress">
+      <span class="signup-progress-dot active"></span>
+      <span class="signup-progress-line"></span>
+      <span class="signup-progress-dot"></span>
+    </div>
+    <p class="signup-step-label">Step 1 of 2 · Contact</p>
+  </div>
+
+  <div class="signup-cards-wrap signup-step-panel auth-panel auth-panel--compact auth-line-panel">
+    <div class="signup-input-card auth-line-field">
+      <label class="signup-card-label" for="signup-email">Email</label>
+      <div class="auth-line-field__control">
+        <input type="email" id="signup-email" class="signup-card-input" value="" placeholder="name@example.com" aria-label="Email">
+      </div>
+    </div>
+    <div class="signup-input-card auth-line-field">
+      <label class="signup-card-label" for="signup-phone">Phone</label>
+      <div class="auth-line-field__control">
+        <input type="tel" id="signup-phone" class="signup-card-input" value="" placeholder="+972-50-1234567" aria-label="Phone">
+      </div>
+    </div>
+    <div class="signup-input-card auth-line-field">
+      <label class="signup-card-label" for="signup-password">Password</label>
+      <div class="auth-line-field__control">
+        <input type="password" id="signup-password" class="signup-card-input" value="" placeholder="At least 6 characters" aria-label="Password">
+      </div>
+    </div>
+    <p class="signup-footnote">Your details stay private and are never shared.</p>
+  </div>
+
+  <p class="form-error" role="alert"></p>
+
+  <div class="auth-actions">
+    <button type="button" class="btn btn-primary button button--primary button--lg button--block" aria-label="Continue to profile details">
+      Continue
+    </button>
+  </div>
+</div>

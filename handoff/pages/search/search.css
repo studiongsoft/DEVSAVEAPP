@@ -1,0 +1,8 @@
+/*
+ * Search screen layout tokens live in the shared bundle:
+ * ../../css/styles.css → 09-handoff-search-page-layout, 31-search-screen-specific, 42-figma-refresh-search-page, 40-figma-refresh-filter-chip-component.
+ * Page-owned layout overrides only (keep component cards visually untouched).
+ */
+.search-page {
+  /* Intentionally empty: all layout is in the shared section bundle for pixel parity. */
+}

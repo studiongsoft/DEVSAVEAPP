@@ -1,0 +1,35 @@
+<!-- slot: header show-back="true" -->
+<div class="screen-content pickup-screen">
+  <div class="pickup-header-row">
+    <h1 class="section-title">Pickup details</h1>
+    <span class="pickup-confirmed-pill"><span>Confirmed</span></span>
+  </div>
+
+  <div class="reservation-card reservation-card-offset">
+    <div class="thin-divider"></div>
+    <div class="info-row info-row-top">
+      <div class="info-row-icon">
+        <img class="app-icon" src="assets/icons/vuesax/linear/reserve.svg" alt="" aria-hidden="true">
+      </div>
+      <div class="info-row-content">
+        <div class="info-row-label">Store</div>
+        <div class="info-row-value">{STORE_NAME}</div>
+        <div class="muted-address">{STORE_ADDRESS}</div>
+      </div>
+    </div>
+    <div class="thin-divider"></div>
+    <div class="info-row info-row-bottom">
+      <div class="info-row-icon">
+        <img class="app-icon" src="assets/icons/vuesax/linear/receipt-text.svg" alt="" aria-hidden="true">
+      </div>
+      <div class="info-row-content">
+        <div class="info-row-label">Reserved until</div>
+        <div class="info-row-value">{RESERVED_UNTIL}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- slot: pickup-code -->
+</div>
+
+<!-- slot: bottom-bar primary-label="Navigate to store" -->

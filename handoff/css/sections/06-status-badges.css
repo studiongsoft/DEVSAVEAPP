@@ -1,0 +1,54 @@
+
+/* ============================================
+   STATUS BADGES
+   ============================================ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-sm);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  letter-spacing: var(--dimension-0-2);
+}
+
+.badge-confirmed {
+  background: var(--success-light);
+  color: var(--success);
+}
+
+.badge-pending {
+  background: var(--pending-light);
+  color: var(--pending);
+}
+
+.badge-rejected {
+  background: var(--error-light);
+  color: var(--error);
+}
+
+.badge-expired {
+  background: var(--ink-100);
+  color: var(--ink-500);
+}
+
+.badge-in-stock {
+  background: var(--success-light);
+  color: var(--success);
+}
+
+.badge-low-stock {
+  background: var(--warning-light);
+  color: var(--warning);
+}
+
+.badge-exact {
+  background: rgba(232, 40, 26, 0.08);
+  color: var(--save-red);
+}
+
+.badge-similar {
+  background: var(--ink-100);
+  color: var(--ink-500);
+}

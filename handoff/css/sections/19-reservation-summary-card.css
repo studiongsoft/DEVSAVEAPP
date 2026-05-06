@@ -1,0 +1,48 @@
+
+/* ============================================
+   RESERVATION SUMMARY CARD
+   ============================================ */
+.reservation-card {
+  margin: 0 var(--space-6);
+  padding: var(--space-6);
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  border: var(--border-width-thin) solid var(--ink-100);
+  box-shadow: var(--shadow-sm);
+}
+
+.reservation-card.confirmation-card-offset {
+  margin: var(--spacing-2xl) var(--space-6) 0;
+}
+
+.reservation-card-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.reservation-field {
+  flex: 1;
+}
+
+.reservation-field-label {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--dimension-0-5);
+  color: var(--ink-400);
+  margin-bottom: var(--spacing-sm);
+}
+
+.reservation-field-value {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--ink-900);
+}
+
+.divider {
+  height: var(--border-width-thin);
+  background: var(--ink-100);
+  margin: var(--space-4) 0;
+}

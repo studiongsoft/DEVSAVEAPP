@@ -1,0 +1,60 @@
+<!--
+  results.html — Search results feed (list + toolbars).
+-->
+<!-- slot: header show-back="true" -->
+
+<div class="results-top-panel">
+  <div class="query-bar results-query-bar">
+    <div class="query-info">
+      <span class="query-count">{RESULT_COUNT} items found within {RADIUS_KM} km</span>
+      <div class="query-info-actions">
+        <button type="button" class="query-filter" aria-label="Edit filters" title="Filters">
+          <img class="app-icon" src="assets/icons/vuesax/linear/Filter Icon.svg" alt="" aria-hidden="true">
+        </button>
+      </div>
+    </div>
+    <div class="chips-row" role="list" aria-label="Active filters">
+      <!-- slot: results-filter-chip foreach active filter in pages.results -->
+    </div>
+  </div>
+
+  <div class="results-toolbar results-toolbar--figma" lang="en" translate="no">
+    <div class="results-toolbar__sort">
+      <details class="results-sort-dropdown">
+        <summary class="results-toolbar__sort-box" aria-label="Sort results by">
+          <span class="results-toolbar__sort-select">Best match</span>
+          <svg class="results-toolbar__chevron" width="8" height="5" viewBox="0 0 8 5" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1 1l3 3 3-3" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="results-sort-dropdown__menu" role="listbox" aria-label="Sort results by">
+          <button type="button" class="results-sort-dropdown__option results-sort-dropdown__option--active" role="option" aria-selected="true">Best match</button>
+          <button type="button" class="results-sort-dropdown__option" role="option" aria-selected="false">Closest</button>
+          <button type="button" class="results-sort-dropdown__option" role="option" aria-selected="false">Price ↑</button>
+        </div>
+      </details>
+    </div>
+    <div class="results-toolbar__view" role="group" aria-label="Results layout">
+      <button type="button" class="results-toolbar__view-btn results-toolbar__view-btn--active" aria-pressed="true" aria-label="List view">
+        <span class="results-toolbar__view-icon results-toolbar__view-icon--list" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="results-toolbar__view-btn" aria-pressed="false" aria-label="Grid view">
+        <span class="results-toolbar__view-icon results-toolbar__view-icon--grid" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="screen-content">
+  <div class="section-block">
+    <p class="filter-label">Exact matches</p>
+  </div>
+  <div class="product-feed" role="list" aria-label="Exact matching products">
+    <!-- slot: product-card foreach productId in pages.results.productIds (resolve entities.products) -->
+  </div>
+  <div class="section-block section-block--bordered">
+    <p class="filter-label">Similar items</p>
+  </div>
+  <div class="product-feed" role="list" aria-label="Similar products">
+    <!-- slot: product-card foreach similarProductId in pages.results (implementation resolves matchType similar) -->
+  </div>
+  <div class="gap-spacer"></div>
+</div>

@@ -1,0 +1,167 @@
+
+/* ============================================
+   FIGMA REFRESH — Global Header
+   ============================================ */
+.app-header,
+.app-header--back {
+  min-height: 72px;
+  height: 72px;
+  padding: 24px;
+  align-items: center;
+  border-bottom: none;
+  background: var(--white);
+}
+
+.app-header .header-inline-row,
+.app-header .header-actions,
+.app-header--back .header-inline-row,
+.app-header--back .header-actions {
+  display: flex;
+  align-items: center;
+}
+
+.app-header .header-inline-row,
+.app-header--back .header-inline-row {
+  gap: 12px;
+}
+
+.app-header .header-actions,
+.app-header--back .header-actions {
+  gap: 16px;
+}
+
+.app-header .icon-btn,
+.app-header--back .icon-btn {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 0;
+  color: var(--ink-700);
+  background: transparent;
+}
+
+.app-header .icon-btn:hover,
+.app-header .icon-btn:active {
+  background: transparent;
+  color: var(--ink-700);
+}
+
+.header-logo,
+.app-header--back .header-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 19px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.header-logo__img {
+  display: block;
+  width: 60px;
+  height: 19px;
+}
+
+.app-header .header-back,
+.app-header--back .header-back {
+  margin-left: 0;
+}
+
+.app-header .app-icon,
+.app-header .icon-btn .app-icon,
+.app-header--back .app-icon,
+.app-header--back .icon-btn .app-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.location-chip,
+.app-header--back .location-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 84px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-700);
+  font-family: var(--font-base);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-caps);
+  line-height: var(--line-height-normal);
+  text-transform: uppercase;
+}
+
+.location-chip:hover,
+.location-chip:active {
+  background: transparent;
+}
+
+.location-chip:focus-visible {
+  box-shadow: var(--shadow-focus-ring);
+}
+
+.location-chip__pin {
+  width: 10px;
+  height: 12px;
+  color: var(--save-red);
+  flex: 0 0 auto;
+}
+
+.location-chip .loc-dot {
+  display: none;
+}
+
+.header-cart-btn,
+.app-header--back .header-cart-btn {
+  overflow: visible;
+}
+
+.header-cart-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  background-color: var(--color-brand-primary);
+  mask-image: url('assets/icons/vuesax/linear/direct-normal.svg');
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  -webkit-mask-image: url('assets/icons/vuesax/linear/direct-normal.svg');
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+}
+
+.header-cart-btn:hover .header-cart-icon,
+.header-cart-btn:focus-visible .header-cart-icon {
+  background-color: var(--color-brand-primary-dark);
+}
+
+.header-cart-btn:active .header-cart-icon {
+  background-color: var(--color-brand-primary-dark);
+}
+
+.header-cart-badge,
+.app-header--back .header-cart-badge {
+  top: 5px;
+  right: -5px;
+  min-width: 14px;
+  width: auto;
+  height: 14px;
+  padding: 0 4px;
+  border: var(--border-width-thin) solid var(--white);
+  border-radius: var(--radius-full);
+  background: var(--save-red);
+  color: var(--white);
+  font-size: var(--font-size-xxs);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-caption);
+  letter-spacing: var(--letter-spacing-normal);
+}

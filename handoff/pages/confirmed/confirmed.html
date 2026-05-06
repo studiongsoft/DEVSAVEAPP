@@ -1,0 +1,23 @@
+<!-- slot: header show-back="true" -->
+<div class="screen-content save-status-screen save-status-screen--confirmed">
+  <div class="save-status-screen__main">
+    <div class="save-status-tracker" aria-label="Reservation status">
+      <div class="save-status-tracker__step save-status-tracker__step--complete">
+        <span class="save-status-tracker__check save-status-tracker__check--complete" aria-hidden="true"></span>
+        <span class="save-status-tracker__label">Saved for a Pickup</span>
+      </div>
+    </div>
+    <section class="save-status-copy">
+      <h1 class="save-status-title">It’s Confirmed!</h1>
+      <p class="save-status-subtitle">Your order is waiting for you</p>
+    </section>
+    <div class="save-status-notice">
+      <div class="save-status-notice__timer" aria-live="polite">59:00 remaining</div>
+      <div class="save-status-notice__label">Held for you until {EXPIRY_TIME}</div>
+    </div>
+    <!-- slot: save-status-product-card -->
+  </div>
+  <button type="button" class="btn btn-primary button button--primary button--lg button--block save-status-cta" aria-label="Continue browsing">
+    Continue browsing
+  </button>
+</div>

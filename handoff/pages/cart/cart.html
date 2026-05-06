@@ -1,0 +1,13 @@
+<!-- slot: header show-back="true" -->
+<div class="screen-content cart-screen--figma">
+  <div class="section-header">
+    <h1 class="section-title">Cart</h1>
+    <p class="section-subtitle">Add products from search, then review everything here.</p>
+  </div>
+  <!-- Empty reference: -->
+  <!-- slot: empty-state title="Your cart is empty" ... -->
+  <!-- Filled: slot cart-lines from mock pages.cart.lineIds -->
+  <div class="cart-line-list cart-line-list--page" role="list" aria-label="Cart items">
+    <!-- slot: cart-line foreach line in pages.cart.lineIds -->
+  </div>
+</div>

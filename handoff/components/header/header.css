@@ -1,0 +1,7 @@
+/*
+ * Header layout and chrome: loaded via the bundled design CSS in dev.
+ * For pixel parity with the studio prototype, import the full cascade once:
+ *   @import url('../../css/styles.css');
+ * Scoped section sources (if composing manually): 03-app-header, 28-location-picker-header-chip,
+ * 29-shopping-cart-header-drawer, 39-figma-refresh-global-header, 04-buttons.
+ */

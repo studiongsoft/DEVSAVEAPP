@@ -1,0 +1,11 @@
+
+/* ============================================
+   SEARCH SCREEN SPECIFIC
+   ============================================ */
+.search-screen {
+  background: var(--white);
+}
+
+.search-hero {
+  padding: var(--space-6) var(--space-6) 0;
+}

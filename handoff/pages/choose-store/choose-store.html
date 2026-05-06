@@ -1,0 +1,19 @@
+<!-- slot: header show-back="true" -->
+<div class="screen-content choose-store-screen">
+  <div class="choose-store-top-icon-wrap" aria-hidden="true">
+    <img class="choose-store-top-icon" src="assets/icons/vuesax/linear/Property 1=Shopping Bag.svg" alt="">
+  </div>
+  <div class="section-header">
+    <h1 class="section-title section-title--with-store-icon">
+      <img class="app-icon" src="assets/icons/vuesax/linear/reserve.svg" alt="" aria-hidden="true">
+      <span class="section-title__text">Pick a store below</span>
+    </h1>
+    <p class="section-subtitle">{PRODUCT_NAME} · Size {SIZE} is available in the stores below</p>
+  </div>
+
+  <div class="stack-list stack-list--loose" role="list" aria-label="Available stores">
+    <!-- slot: store-card foreach storeId in pages.chooseStore.storeIds -->
+  </div>
+  <div class="gap-spacer"></div>
+</div>
+<!-- slot: bottom-bar primary-label="SAVE" -->

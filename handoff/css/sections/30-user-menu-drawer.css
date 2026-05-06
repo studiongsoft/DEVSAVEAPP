@@ -1,0 +1,286 @@
+
+/* ============================================
+   USER MENU DRAWER
+   ============================================ */
+.user-menu-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 999;
+  background: rgba(13, 13, 15, 0);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  transition: background var(--transition-base);
+}
+
+.user-menu-overlay.open {
+  background: rgba(13, 13, 15, 0.36);
+  pointer-events: auto;
+}
+
+.user-menu-drawer {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-height: 92%;
+  min-height: 320px;
+  overflow-y: auto;
+  background: var(--white);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  padding: var(--spacing-lg) var(--spacing-2xl) calc(var(--spacing-3xl) + var(--bottom-safe));
+  box-shadow: 0 var(--dimension-neg-20) var(--dimension-60) rgba(0, 0, 0, 0.2);
+  transform: translateY(100%);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.user-menu-overlay.open .user-menu-drawer {
+  transform: translateY(0);
+}
+
+.user-menu-handle {
+  width: var(--dimension-42);
+  height: var(--spacing-xs);
+  border-radius: var(--dimension-999);
+  background: var(--ink-200);
+  margin: 0 auto;
+  flex-shrink: 0;
+}
+
+.user-menu-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  padding-bottom: var(--font-size-lg);
+  border-bottom: var(--border-width-thin) solid var(--ink-100);
+  width: 100%;
+}
+
+.user-avatar {
+  width: var(--control-size-xl);
+  height: var(--control-size-xl);
+  border-radius: var(--dimension-18);
+  background: linear-gradient(135deg, var(--save-red), var(--save-red-light));
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--dimension-22);
+  font-weight: 800;
+  box-shadow: 0 var(--dimension-10) var(--spacing-2xl) rgba(232, 40, 26, 0.28);
+  flex-shrink: 0;
+}
+
+.user-menu-brand-icon {
+  width: var(--font-size-brand-icon);
+  height: var(--font-size-brand-icon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.user-menu-brand-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.user-menu-profile {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.user-menu-name {
+  font-family: "Liberation Serif";
+  font-size: 25px;
+  font-weight: 900;
+  color: var(--ink-900);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-menu-meta {
+  font-size: 13px;
+  color: var(--ink-400);
+  line-height: var(--line-height-card);
+}
+
+.user-menu-logout {
+  align-self: flex-start;
+  border: 0;
+  background: transparent;
+  color: var(--save-red);
+  font-family: var(--font-base);
+  font-size: var(--font-size-base);
+  font-weight: 300;
+  line-height: var(--spacing-2xl);
+  padding: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.user-menu-actions {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-lg);
+  width: 100%;
+}
+
+.user-menu-action {
+  width: 100%;
+  min-height: 49px;
+  border-radius: 0;
+  border: none;
+  background: var(--white);
+  padding: 14px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  color: var(--color-ink-500);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-normal);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.user-menu-action .button__label {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+.user-menu-action-icon {
+  width: var(--dimension-18);
+  height: var(--dimension-18);
+  color: var(--ink-500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.user-menu-action-icon svg,
+.user-menu-action-icon .app-icon {
+  width: var(--dimension-18);
+  height: var(--dimension-18);
+}
+
+.user-menu-header .icon-btn {
+  align-self: flex-start;
+  width: auto;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.user-menu-header .icon-btn:hover,
+.user-menu-header .icon-btn:active {
+  background: transparent;
+}
+
+.user-menu-saved-preview {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding-top: var(--spacing-sm);
+}
+
+.user-menu-section-title {
+  font-size: var(--font-size-sm);
+  font-weight: 800;
+  letter-spacing: var(--dimension-0-5);
+  text-transform: uppercase;
+  color: var(--ink-400);
+}
+
+.saved-preview-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-sm) 0;
+  border: 0;
+  border-bottom: var(--border-width-thin) solid var(--ink-100);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.saved-preview-item:last-child {
+  border-bottom: 0;
+}
+
+.saved-preview-thumb {
+  width: var(--spacing-5xl);
+  height: var(--dimension-58);
+  border-radius: var(--font-size-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--dimension-22);
+  flex-shrink: 0;
+}
+
+.saved-preview-copy {
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.saved-preview-copy strong {
+  display: block;
+  font-size: var(--font-size-base);
+  color: var(--ink-900);
+}
+
+.saved-preview-copy small {
+  display: block;
+  font-size: var(--font-size-sm);
+  color: var(--ink-400);
+  margin-top: var(--spacing-sm);
+}
+
+.saved-preview-view {
+  margin-left: auto;
+  padding-right: var(--spacing-lg);
+  color: var(--save-red);
+  font-size: var(--font-size-base);
+  font-weight: 300;
+  line-height: var(--spacing-2xl);
+  text-decoration: underline;
+}
+
+.saved-preview-empty {
+  border: var(--border-width-thin) dashed var(--ink-200);
+  border-radius: var(--dimension-18);
+  padding: var(--spacing-lg);
+  color: var(--ink-400);
+  text-align: center;
+  font-size: var(--dimension-13);
+}
+
+.saved-preview-empty span {
+  display: block;
+  font-size: var(--dimension-30);
+  color: var(--save-red);
+  margin-bottom: var(--spacing-sm);
+}

@@ -1,0 +1,28 @@
+<!--
+  pickup-code.html — Pickup code display + decorative barcode + copy affordance.
+-->
+<div class="pickup-code-block animate-in pickup-code-spacing">
+  <p class="pickup-code-label">Your pickup code</p>
+  <div class="pickup-code-value" aria-label="Pickup code: {PICKUP_CODE}">
+    {PICKUP_CODE}
+  </div>
+  <div class="barcode-mock" aria-hidden="true">
+    <div class="barcode-bar barcode-bar--w1 barcode-bar--tall"></div>
+    <div class="barcode-bar barcode-bar--w2 barcode-bar--short"></div>
+    <div class="barcode-bar barcode-bar--w1 barcode-bar--tall"></div>
+    <div class="barcode-bar barcode-bar--w1 barcode-bar--short"></div>
+    <div class="barcode-bar barcode-bar--w3 barcode-bar--tall"></div>
+    <div class="barcode-bar barcode-bar--w1 barcode-bar--short"></div>
+    <div class="barcode-bar barcode-bar--w2 barcode-bar--tall"></div>
+    <div class="barcode-bar barcode-bar--w1 barcode-bar--short"></div>
+    <div class="barcode-bar barcode-bar--w1 barcode-bar--tall"></div>
+    <div class="barcode-bar barcode-bar--w2 barcode-bar--short"></div>
+    <div class="barcode-bar barcode-bar--w3 barcode-bar--tall"></div>
+    <div class="barcode-bar barcode-bar--w1 barcode-bar--short"></div>
+  </div>
+  <p class="pickup-code-hint">Show this code to a store associate to collect your item</p>
+  <button type="button" class="btn btn-secondary btn-sm copy-code-button" aria-label="Copy pickup code">
+    <img class="app-icon" src="assets/icons/vuesax/linear/receipt-add.svg" alt="" aria-hidden="true">
+    Copy code
+  </button>
+</div>

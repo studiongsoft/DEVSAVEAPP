@@ -1,0 +1,25 @@
+<!--
+  store-card.html — Selectable store row (reference state: open, in stock).
+-->
+<div class="store-card" role="listitem" aria-label="{STORE_NAME}, {STORE_ADDRESS}, Open, In stock, {DISTANCE} away" aria-selected="false">
+  <div class="store-card__body">
+    <div class="store-card__main">
+      <div class="store-card-name">{STORE_NAME}</div>
+      <div class="store-card__details">
+        <p class="store-card__address">{STORE_ADDRESS}</p>
+        <span class="store-card__meta-line store-card__meta-line--hours">{STORE_HOURS}</span>
+        <span class="store-card__meta-line store-card__stock-line">In stock</span>
+      </div>
+    </div>
+    <div class="store-card__aside">
+      <span class="store-card__status store-card__status--open">Open</span>
+      <div class="store-card-distance">
+        <svg class="store-card-distance__pin" width="14" height="12" viewBox="0 0 14 12" fill="none" aria-hidden="true" focusable="false">
+          <path d="M7 1.15C4.9 1.15 3.2 2.84 3.2 4.94C3.2 7.67 7 10.85 7 10.85C7 10.85 10.8 7.67 10.8 4.94C10.8 2.84 9.1 1.15 7 1.15Z" stroke="currentColor" stroke-width="1.15"/>
+          <circle cx="7" cy="4.95" r="1.2" fill="currentColor"/>
+        </svg>
+        <span>{DISTANCE} away</span>
+      </div>
+    </div>
+  </div>
+</div>

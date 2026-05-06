@@ -1,0 +1,5 @@
+Visual baseline (manual)
+========================
+1. Before aesthetic edits: open prototype/index.html at a fixed viewport (e.g. iPhone 14 CSS width in devtools).
+2. Capture PNGs per screen: search, results, cart, login, signup, product-details, choose-store, pending, confirmed, pickup, rejected, expired, no-results, location-denied. Use the prototype nav / demo flows to reach each.
+3. After handoff HTML/CSS tweaks: repeat with the same viewport and compare (pixel diff tool or side-by-side). Handoff screens are fragments; compose them in a throwaway shell that links handoff/css/styles.css + tokens for an apples-to-apples check.

@@ -1,0 +1,178 @@
+/* ============================================================================
+ * tokens.css — derived from tokens.json
+ * ----------------------------------------------------------------------------
+ * DO NOT EDIT. Regenerate via: node build/build-tokens.js
+ * ========================================================================== */
+
+:root {
+
+  /* === COLOR === */
+  --color-brand-primary: #A43245;
+  --color-brand-primary-dark: #7F2634;
+  --color-brand-primary-light: #C34A5C;
+  --color-brand-primary-a08: rgba(164, 50, 69, 0.08);
+  --color-brand-primary-a12: rgba(164, 50, 69, 0.12);
+  --color-ink-50: #F4F4F5;
+  --color-ink-100: #E4E4E7;
+  --color-ink-200: #D4D4D8;
+  --color-ink-300: #A1A1AA;
+  --color-ink-400: #71717A;
+  --color-ink-500: #52525C;
+  --color-ink-600: #3A3A42;
+  --color-ink-700: #25252D;
+  --color-ink-800: #1A1A1E;
+  --color-ink-900: #0D0D0F;
+  --color-surface-white: #FFFFFF;
+  --color-semantic-success: #16A34A;
+  --color-semantic-success-a10: rgba(22, 163, 74, 0.10);
+  --color-semantic-warning: #D97706;
+  --color-semantic-warning-a10: rgba(217, 119, 6, 0.10);
+  --color-semantic-error: #DC2626;
+  --color-semantic-error-a10: rgba(220, 38, 38, 0.10);
+  --color-semantic-info: #2563EB;
+  --color-semantic-info-a10: rgba(37, 99, 235, 0.10);
+  --color-semantic-pending: #7C3AED;
+  --color-semantic-pending-a10: rgba(124, 58, 237, 0.10);
+
+  /* === SPACING === */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 20px;
+  --spacing-2xl: 24px;
+  --spacing-3xl: 32px;
+  --spacing-4xl: 40px;
+  --spacing-5xl: 48px;
+  --spacing-6xl: 64px;
+
+  /* === RADIUS === */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 28px;
+  --radius-full: 9999px;
+
+  /* === BORDERWIDTH === */
+  --border-width-none: 0;
+  --border-width-thin: 1px;
+  --border-width-medium: 2px;
+  --border-width-thick: 3px;
+
+  /* === OPACITY === */
+  --opacity-transparent: 0;
+  --opacity-deemphasized: 0.6;
+  --opacity-muted: 0.5;
+  --opacity-disabled: 0.4;
+  --opacity-subtle: 0.08;
+  --opacity-soft: 0.12;
+  --opacity-full: 1;
+
+  /* === FOCUSRING === */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --focus-ring-color: #A43245;
+
+  /* === CONTROLSIZE === */
+  --control-size-xs: 28px;
+  --control-size-sm: 32px;
+  --control-size-md: 40px;
+  --control-size-lg: 44px;
+  --control-size-xl: 52px;
+
+  /* === FONTSIZE === */
+  --font-size-micro: 9px;
+  --font-size-xxs: 10px;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-caption: 13px;
+  --font-size-base: 14px;
+  --font-size-md: 15px;
+  --font-size-app: 16px;
+  --font-size-lg: 17px;
+  --font-size-button: 18px;
+  --font-size-xl: 20px;
+  --font-size-title: 22px;
+  --font-size-2xl: 24px;
+  --font-size-logo: 26px;
+  --font-size-3xl: 28px;
+  --font-size-display: 30px;
+  --font-size-4xl: 36px;
+  --font-size-auth-title: 36px;
+  --font-size-product-price: 40px;
+  --font-size-product-title: 56px;
+  --font-size-offer-display: 64px;
+  --font-size-icon-hero: 56px;
+  --font-size-brand-icon: 80px;
+  --font-size-hero-emoji: 100px;
+
+  /* === FONTWEIGHT === */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-heavy: 800;
+  --font-weight-black: 850;
+
+  /* === LINEHEIGHT === */
+  --line-height-none: 1;
+  --line-height-tight: 1.05;
+  --line-height-dense: 1.1;
+  --line-height-caption: 1.15;
+  --line-height-price: 1.2;
+  --line-height-title: 1.12;
+  --line-height-snug: 1.25;
+  --line-height-card: 1.35;
+  --line-height-copy: 1.4;
+  --line-height-normal: 1.45;
+  --line-height-body: 1.5;
+  --line-height-relaxed: 1.625;
+
+  /* === LETTERSPACING === */
+  --letter-spacing-tight: -0.9px;
+  --letter-spacing-price: -0.5px;
+  --letter-spacing-title: -0.3px;
+  --letter-spacing-normal: 0;
+  --letter-spacing-chip: 0.55px;
+  --letter-spacing-wide: 0.6px;
+  --letter-spacing-wider: 0.8px;
+  --letter-spacing-caps: 1.2px;
+  --letter-spacing-brand: 4.8px;
+
+  /* === FONTFAMILY === */
+  --font-family-base: Inter, 'DM Sans', -apple-system, sans-serif;
+  --font-family-display: 'Liberation Serif', Georgia, 'Times New Roman', serif;
+  --font-family-mono: 'SF Mono', Menlo, monospace;
+
+  /* === SHADOW === */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.10), 0 2px 6px rgba(0,0,0,0.07);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.14), 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-xl: 0 24px 48px rgba(0,0,0,0.18), 0 8px 20px rgba(0,0,0,0.10);
+  --shadow-focus-ring: 0 0 0 3px rgba(164, 50, 69, 0.08);
+  --shadow-focus-ring-error: 0 0 0 3px rgba(220, 38, 38, 0.10);
+
+  /* === MOTION === */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+  --duration-spring: 350ms;
+  --duration-tap: 100ms;
+  --duration-stagger: 30ms;
+  --easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --easing-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* === LAYOUT === */
+  --layout-screen-max-width: 430px;
+  --layout-header-height: 64px;
+  --layout-bottom-safe-min: 16px;
+  --layout-viewport-full-width: 100vw;
+  --layout-viewport-full-height: 100vh;
+
+  /* === TRANSITION COMPOUNDS === */
+  --transition-fast:   all var(--duration-fast)   var(--easing-standard);
+  --transition-base:   all var(--duration-base)   var(--easing-standard);
+  --transition-slow:   all var(--duration-slow)   var(--easing-standard);
+  --transition-spring: all var(--duration-spring) var(--easing-spring);
+}

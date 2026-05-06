@@ -1,0 +1,26 @@
+<!-- slot: header show-back="true" -->
+<div class="screen-content save-status-screen save-status-screen--pending">
+  <div class="save-status-screen__main">
+    <div class="save-status-tracker" aria-label="Reservation status">
+      <!-- Tracker steps: implementation mirrors status-hero save-status-tracker -->
+      <div class="save-status-tracker__step save-status-tracker__step--current">
+        <span class="save-status-tracker__check save-status-tracker__check--complete" aria-hidden="true">
+          <img class="app-icon" src="assets/icons/vuesax/linear/tick-circle.svg" alt="" aria-hidden="true">
+        </span>
+        <span class="save-status-tracker__label">Pending Approval</span>
+      </div>
+    </div>
+    <section class="save-status-copy">
+      <h1 class="save-status-title">Request Sent!</h1>
+      <p class="save-status-subtitle">Waiting for {STORE_NAME} to approve your hold</p>
+    </section>
+    <div class="save-status-notice">
+      <div class="save-status-notice__timer" aria-live="polite">2–5 minutes</div>
+      <div class="save-status-notice__label">Typical response time</div>
+    </div>
+    <!-- slot: save-status-product-card -->
+  </div>
+  <button type="button" class="btn btn-primary button button--primary button--lg button--block save-status-cta" aria-label="Simulate store confirmation">
+    Simulate: Store confirms
+  </button>
+</div>

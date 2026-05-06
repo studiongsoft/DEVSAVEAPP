@@ -1,0 +1,251 @@
+
+/* ============================================
+   FIGMA REFRESH — Search page
+   ============================================ */
+.search-page {
+  background: var(--white);
+  color: var(--ink-700);
+  scroll-snap-type: y mandatory;
+  scroll-padding-top: var(--space-6);
+}
+
+.search-page__container {
+  gap: 24px;
+  padding: var(--spacing-lg) var(--spacing-4xl) 0;
+}
+
+.search-page__header {
+  align-items: center;
+  gap: 0;
+  text-align: center;
+}
+
+.search-page__title {
+  display: none;
+}
+
+.search-page__subtitle {
+  margin: 0;
+  color: var(--ink-700);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 24.64px;
+  letter-spacing: -0.3px;
+}
+
+.search-page__search-wrap {
+  width: 100%;
+}
+
+.search-page__search-wrap.auth-line-field {
+  gap: 0;
+}
+
+.search-line-field__control {
+  min-height: 48px;
+  padding: 8px 8px 8px 34px;
+  border-bottom: 1.111px solid var(--ink-400);
+}
+
+.search-page__search-wrap.input-card:focus-within {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.search-line-field__control:focus-within {
+  border-bottom-width: var(--border-width-medium);
+  border-bottom-color: var(--ink-700);
+}
+
+.search-line-field__control .search-icon-left {
+  left: 0;
+  width: 24px;
+  height: 32px;
+  color: var(--save-red);
+}
+
+.search-line-field__control .search-icon-left .app-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.search-line-field__control .search-input {
+  min-height: 32px;
+  color: var(--ink-700);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.search-line-field__control .search-input::placeholder {
+  color: var(--ink-400);
+  opacity: 1;
+}
+
+.search-wrap--has-clear .search-line-field__control {
+  padding-right: 40px;
+}
+
+.search-page__filters {
+  gap: var(--space-filter-label-to-options);
+  padding: 0;
+  margin-top: var(--spacing-sm);
+}
+
+.search-page .filter-label {
+  margin: 0;
+  color: var(--ink-500);
+  font-family: var(--font-base);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 12px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.search-page__chips,
+.search-page .filter-options,
+.search-radius-row {
+  gap: 8px;
+}
+
+.search-page__chips {
+  flex-wrap: wrap;
+}
+
+.quick-categories-toggle {
+  align-self: flex-start;
+  padding: 0;
+  color: var(--save-red);
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.search-page .filter-section {
+  gap: var(--space-search-components-gap);
+  margin-top: var(--space-search-components-gap);
+  padding: 0 var(--spacing-4xl) var(--spacing-lg);
+  border-top: 0;
+}
+
+.search-page .filter-section .filter-group {
+  gap: var(--space-filter-label-to-options);
+}
+
+.search-page__container,
+.search-page .filter-section .filter-group {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.search-page .chip.chip--filter,
+.search-page .filter-opt.chip--filter {
+  min-height: 32.17px;
+  padding: 7px 13px;
+  border-color: var(--ink-100);
+  color: var(--ink-700);
+  font-family: var(--font-base);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 15.95px;
+  letter-spacing: 0.55px;
+}
+
+.search-page .chip.chip--filter.selected,
+.search-page .chip.chip--filter.chip--active,
+.search-page .filter-opt.chip--filter.selected,
+.search-page .filter-opt.chip--filter.chip--active {
+  border-color: var(--save-red);
+  color: var(--ink-700);
+}
+
+.search-page .price-line-field__control {
+  min-height: 32.17px;
+  padding: 0;
+  border-bottom: 0;
+}
+
+.search-page .price-line-field__control .price-input {
+  min-height: 32.17px;
+  padding: 7px 13px;
+  color: var(--ink-700);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: 0.55px;
+}
+
+.search-page .search-address-card {
+  opacity: 1;
+}
+
+.search-page .search-address-card--disabled {
+  opacity: 0.58;
+}
+
+.search-page .search-address-card__input {
+  min-height: 32.17px;
+  padding: 7px 13px;
+  color: var(--ink-700);
+  font-size: 11px;
+  line-height: normal;
+  letter-spacing: 0.55px;
+}
+
+.search-location-summary {
+  margin-top: 10px;
+  color: var(--ink-400);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.search-page + .bottom-bar {
+  min-height: 85px;
+  padding: var(--spacing-lg) var(--spacing-4xl) calc(var(--spacing-3xl) + var(--bottom-safe));
+  border-top: none;
+}
+
+.search-page + .bottom-bar .button--lg,
+.search-page + .bottom-bar .btn {
+  min-height: 52px;
+  border-color: var(--save-red);
+  background: var(--save-red);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 21.75px;
+  letter-spacing: -0.3px;
+}
+
+@media (max-height: 930px) {
+  .search-page__container {
+    gap: 18px;
+    padding-top: 18px;
+  }
+
+  .search-page__filters {
+    gap: 18px;
+  }
+
+  .search-page .filter-section {
+    gap: 8px;
+    padding-top: 12px;
+    padding-bottom: 10px;
+  }
+
+  .search-page .filter-section .filter-group {
+    gap: 8px;
+  }
+
+  .search-page .price-line-field__control {
+    min-height: 38px;
+  }
+
+  .search-location-summary {
+    margin-top: 4px;
+  }
+}

@@ -1,0 +1,428 @@
+{
+  "$comment": "Canonical mock for dev handoff. Entity arrays hold domain objects; pages.* holds page-level state and id references.",
+  "products": [
+    {
+      "id": "p1",
+      "name": "Midi Flare Dress",
+      "brand": "Zara",
+      "price": 89,
+      "category": "Dresses",
+      "gender": "Women",
+      "colors": [
+        "#1A1A1E",
+        "#4A3728",
+        "#C8B8A2",
+        "#E8E0D5",
+        "#5C4033",
+        "#2C2C2C"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "description": "An elegant midi flare dress with a structured silhouette and subtle belt detail. Crafted from premium fabric with clean lines.",
+      "matchType": "exact",
+      "matchPercent": 97,
+      "storeCount": 3,
+      "nearestDist": "300m",
+      "imgType": "dress",
+      "imageSrc": "assets/images/black_dress.png",
+      "gallery": [
+        "assets/images/black_dress.png",
+        "assets/images/dress_1.png",
+        "assets/images/dress_2.png",
+        "assets/images/dress_3.png"
+      ],
+      "source": "api",
+      "isFav": false
+    },
+    {
+      "id": "p2",
+      "name": "Wide-Leg Trousers",
+      "brand": "H&M",
+      "price": 45,
+      "category": "Trousers",
+      "gender": "Women",
+      "colors": [
+        "#1A1A1E",
+        "#E8E0D5",
+        "#8B7355"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "description": "High-waisted wide-leg trousers in a flowing fabric. Versatile for both casual and formal occasions.",
+      "matchType": "exact",
+      "matchPercent": 94,
+      "storeCount": 2,
+      "nearestDist": "1.2km",
+      "imgType": "trousers",
+      "imageSrc": "assets/images/dress_2.png",
+      "gallery": [
+        "assets/images/dress_2.png",
+        "assets/images/dress_4.png",
+        "assets/images/dress_1.png"
+      ],
+      "source": "api",
+      "isFav": false
+    },
+    {
+      "id": "p3",
+      "name": "Oversized Blazer",
+      "brand": "Mango",
+      "price": 119,
+      "category": "Jackets",
+      "gender": "Women",
+      "colors": [
+        "#8B7355",
+        "#F0EDE8",
+        "#1A1A1E"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "description": "A relaxed oversized blazer with a structured shoulder and double-button closure.",
+      "matchType": "similar",
+      "matchPercent": 76,
+      "storeCount": 1,
+      "nearestDist": "2.1km",
+      "imgType": "blazer",
+      "imageSrc": "assets/images/dress_4_product.png",
+      "gallery": [
+        "assets/images/dress_4_product.png",
+        "assets/images/dress_3.png",
+        "assets/images/black_dress.png"
+      ],
+      "source": "api",
+      "isFav": false
+    },
+    {
+      "id": "p4",
+      "name": "Midi Slip Dress",
+      "brand": "Renuar",
+      "price": 62,
+      "category": "Dresses",
+      "gender": "Women",
+      "colors": [
+        "#C8B8A2",
+        "#1A1A1E",
+        "#8B7355"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M"
+      ],
+      "description": "A sleek midi slip dress with adjustable straps and a fluid silhouette.",
+      "matchType": "similar",
+      "matchPercent": 71,
+      "storeCount": 4,
+      "nearestDist": "450m",
+      "imgType": "dress",
+      "imageSrc": "assets/images/dress_3.png",
+      "gallery": [
+        "assets/images/dress_3.png",
+        "assets/images/dress_1.png",
+        "assets/images/black_dress.png"
+      ],
+      "source": "api",
+      "isFav": false
+    },
+    {
+      "id": "p5",
+      "name": "Satin Slip Skirt",
+      "brand": "COS",
+      "price": 72,
+      "category": "Skirts",
+      "gender": "Women",
+      "colors": [
+        "#1A1A1E",
+        "#C8B8A2"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M"
+      ],
+      "description": "Minimal satin midi skirt with a clean waistline.",
+      "matchType": "exact",
+      "matchPercent": 93,
+      "storeCount": 2,
+      "nearestDist": "600m",
+      "imgType": "dress",
+      "imageSrc": "assets/images/dress_1.png",
+      "gallery": [
+        "assets/images/dress_1.png",
+        "assets/images/dress_2.png",
+        "assets/images/dress_4.png"
+      ],
+      "source": "api",
+      "isFav": false
+    },
+    {
+      "id": "p6",
+      "name": "Linen Blend Shirt",
+      "brand": "& Other Stories",
+      "price": 59,
+      "category": "Tops",
+      "gender": "Women",
+      "colors": [
+        "#F0EDE8",
+        "#1A1A1E"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "description": "Relaxed linen-blend shirt for warm days.",
+      "matchType": "similar",
+      "matchPercent": 80,
+      "storeCount": 3,
+      "nearestDist": "900m",
+      "imgType": "dress",
+      "imageSrc": "assets/images/dress_2.png",
+      "gallery": [
+        "assets/images/dress_2.png",
+        "assets/images/dress_1.png",
+        "assets/images/dress_3.png"
+      ],
+      "source": "api",
+      "isFav": false
+    },
+    {
+      "id": "p7",
+      "name": "Tailored Shorts",
+      "brand": "Massimo Dutti",
+      "price": 69,
+      "category": "Trousers",
+      "gender": "Women",
+      "colors": [
+        "#4A3728",
+        "#E8E0D5"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "description": "Tailored high-rise shorts with pressed crease.",
+      "matchType": "exact",
+      "matchPercent": 98,
+      "storeCount": 2,
+      "nearestDist": "1.5km",
+      "imgType": "trousers",
+      "imageSrc": "assets/images/dress_4.png",
+      "gallery": [
+        "assets/images/dress_4.png",
+        "assets/images/dress_2.png",
+        "assets/images/black_dress.png"
+      ],
+      "source": "api",
+      "isFav": false
+    },
+    {
+      "id": "p8",
+      "name": "Printed Day Dress",
+      "brand": "Stradivarius",
+      "price": 49,
+      "category": "Dresses",
+      "gender": "Women",
+      "colors": [
+        "#1A1A1E",
+        "#8B7355",
+        "#F5F5F0"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "description": "Light day dress with an easy fit.",
+      "matchType": "similar",
+      "matchPercent": 74,
+      "storeCount": 5,
+      "nearestDist": "380m",
+      "imgType": "dress",
+      "imageSrc": "assets/images/dress_4_product.png",
+      "gallery": [
+        "assets/images/dress_4_product.png",
+        "assets/images/dress_3.png",
+        "assets/images/dress_1.png",
+        "assets/images/dress_2.png"
+      ],
+      "source": "api",
+      "isFav": false
+    }
+  ],
+  "offers": [
+    {
+      "id": "o1",
+      "store": "Zara | Azrieli Mall",
+      "discount": "20%",
+      "discountType": "Discount",
+      "discountLabel": "OFF",
+      "validUntil": "30.6.26",
+      "status": "new",
+      "brand": "ZARA",
+      "storeName": "Azrieli Mall"
+    },
+    {
+      "id": "o2",
+      "store": "H&M | Azrieli Mall",
+      "discount": "10%",
+      "discountType": "Discount",
+      "discountLabel": "OFF",
+      "validUntil": "30.6.26",
+      "status": "used",
+      "brand": "H&M",
+      "storeName": "Azrieli Mall"
+    }
+  ],
+  "stores": [
+    {
+      "id": "s1",
+      "name": "Azrieli Mall",
+      "chain": "Zara",
+      "address": "1 Azrieli Center, Tel Aviv",
+      "distance": "300m",
+      "distanceMeter": 300,
+      "open": true,
+      "hours": "Open until 22:00",
+      "stock": "in_stock",
+      "sizesAvailable": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ]
+    },
+    {
+      "id": "s2",
+      "name": "Dizengoff Center",
+      "chain": "H&M",
+      "address": "50 Dizengoff St, Tel Aviv",
+      "distance": "1.1km",
+      "distanceMeter": 1100,
+      "open": true,
+      "hours": "Open until 21:00",
+      "stock": "low_stock",
+      "sizesAvailable": [
+        "S",
+        "M"
+      ]
+    },
+    {
+      "id": "s3",
+      "name": "Ramat Aviv Mall",
+      "chain": "Renuar",
+      "address": "40 Einstein St, Tel Aviv",
+      "distance": "3.4km",
+      "distanceMeter": 3400,
+      "open": false,
+      "hours": "Opens at 09:00",
+      "stock": "in_stock",
+      "sizesAvailable": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    }
+  ],
+  "pages": {
+    "search": {
+      "title": "Search",
+      "searchQuery": "",
+      "locationMode": "current",
+      "locationLabel": "Tel Aviv",
+      "address": "",
+      "radiusKm": 5,
+      "quickCategoriesExpanded": false,
+      "selectedCategories": [],
+      "recentSearches": [
+        "Black midi dress",
+        "Nike sneakers",
+        "Leather tote bag"
+      ]
+    },
+    "results": {
+      "query": "Midi dress",
+      "viewMode": "list",
+      "sort": "best",
+      "productIds": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5"
+      ]
+    },
+    "productDetails": {
+      "productId": "p1",
+      "selectedSize": "M",
+      "selectedColor": "#1A1A1E"
+    },
+    "cart": {
+      "lineIds": [
+        {
+          "lineId": "line-1",
+          "productId": "p1",
+          "size": "M",
+          "color": "#1A1A1E"
+        }
+      ]
+    },
+    "login": {
+      "title": "Sign in"
+    },
+    "signup": {
+      "step": 1
+    },
+    "chooseStore": {
+      "productId": "p1",
+      "storeIds": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    "pending": {
+      "productId": "p1",
+      "storeId": "s1"
+    },
+    "confirmed": {
+      "productId": "p1",
+      "storeId": "s1",
+      "pickupCode": "SAVE-48291",
+      "minutesRemaining": 14
+    },
+    "pickup": {
+      "productId": "p1",
+      "storeId": "s1",
+      "pickupCode": "SAVE-48291"
+    },
+    "rejected": {
+      "productId": "p1"
+    },
+    "expired": {
+      "productId": "p1"
+    },
+    "noResults": {
+      "query": "zzle foobar"
+    },
+    "locationDenied": {}
+  }
+}

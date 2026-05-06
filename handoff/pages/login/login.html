@@ -1,0 +1,38 @@
+<!-- slot: header show-back="true" -->
+<div class="screen-content signup-screen auth-screen auth-screen--figma">
+  <!-- slot: auth-hero title="Welcome back" subtitle="Log in to access your profile and keep saving favorites." -->
+  <div class="signup-hero auth-hero">
+    <div class="auth-brand-icon" aria-hidden="true">
+      <img src="assets/images/Brand Icons.svg" alt="">
+    </div>
+    <h1 class="section-title auth-title">Welcome back</h1>
+    <p class="section-subtitle auth-subtitle">Log in to access your profile and keep saving favorites.</p>
+  </div>
+
+  <div class="signup-cards-wrap signup-step-panel auth-panel auth-panel--compact auth-line-panel">
+    <div class="input-card auth-line-field">
+      <label class="input-card__label" for="login-email">Email</label>
+      <div class="auth-line-field__control">
+        <input type="email" id="login-email" class="input-card__input" value="" placeholder="name@example.com" aria-label="Email">
+      </div>
+    </div>
+    <div class="input-card auth-line-field">
+      <label class="input-card__label" for="login-password">Password</label>
+      <div class="auth-line-field__control">
+        <input type="password" id="login-password" class="input-card__input" value="" placeholder="Your password" aria-label="Password">
+      </div>
+    </div>
+    <p class="signup-footnote">Demo login accepts any valid email and a password with at least 6 characters.</p>
+  </div>
+
+  <p class="form-error" role="alert"></p>
+
+  <div class="auth-actions">
+    <button type="button" class="btn btn-primary button button--primary button--lg button--block" aria-label="Log in">
+      Log in
+    </button>
+    <button type="button" class="auth-switch-link" aria-label="Create user">
+      Create your account
+    </button>
+  </div>
+</div>

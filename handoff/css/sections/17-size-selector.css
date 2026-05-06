@@ -1,0 +1,40 @@
+
+/* ============================================
+   SIZE SELECTOR
+   ============================================ */
+.size-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.size-opt {
+  min-width: var(--spacing-5xl);
+  height: var(--spacing-5xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  cursor: pointer;
+  border: var(--dimension-1-5) solid var(--ink-200);
+  background: var(--white);
+  color: var(--ink-700);
+  transition: all var(--transition-fast);
+  user-select: none;
+  padding: 0 var(--space-4);
+}
+
+.size-opt.selected {
+  background: var(--ink-900);
+  color: var(--white);
+  border-color: var(--ink-900);
+}
+
+.size-opt.unavailable {
+  color: var(--ink-300);
+  border-color: var(--ink-100);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}

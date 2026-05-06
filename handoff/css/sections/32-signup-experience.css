@@ -1,0 +1,553 @@
+
+/* ============================================
+   SIGNUP EXPERIENCE
+   ============================================ */
+.signup-hero {
+  padding: var(--spacing-lg) var(--space-6) var(--spacing-sm);
+  background: radial-gradient(circle at top right, rgba(232, 40, 26, 0.14), transparent 45%);
+}
+
+.signup-screen {
+  background: linear-gradient(180deg, #fff 0%, #fff 52%, #fbfbfc 100%);
+}
+
+.signup-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--radius-full);
+  background: rgba(232, 40, 26, 0.08);
+  color: var(--save-red);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  letter-spacing: var(--dimension-0-3);
+  margin-bottom: var(--spacing-sm);
+}
+
+.signup-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-lg);
+  margin-bottom: var(--spacing-sm);
+}
+
+.signup-progress-dot {
+  width: var(--dimension-10);
+  height: var(--dimension-10);
+  border-radius: 50%;
+  background: var(--ink-200);
+  transition: all var(--transition-fast);
+}
+
+.signup-progress-dot.active,
+.signup-progress-dot.done {
+  background: var(--save-red);
+}
+
+.signup-progress-dot.done {
+  box-shadow: 0 0 0 var(--spacing-xs) var(--save-red-xlight);
+}
+
+.signup-progress-line {
+  flex: 1;
+  height: var(--border-width-thick);
+  border-radius: var(--dimension-999);
+  background: var(--ink-100);
+  transition: all var(--transition-fast);
+}
+
+.signup-progress-line.active {
+  background: linear-gradient(90deg, var(--save-red) 0%, var(--save-red-light) 100%);
+}
+
+.signup-cards-wrap {
+  box-sizing: content-box;
+  color: rgba(13, 13, 15, 0);
+  padding: 0 var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  animation: signupStepIn 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.signup-step-panel {
+  background: var(--white);
+  border: var(--border-width-thin) solid var(--ink-100);
+  border-radius: 0;
+  box-shadow: 0 var(--font-size-base) var(--control-size-md) rgba(15, 23, 42, 0.07);
+  padding: var(--spacing-lg);
+}
+
+.signup-input-card,
+.signup-select-card {
+  background: linear-gradient(180deg, #FFF 0%, #FCFCFD 100%);
+  border: var(--border-width-thin) solid var(--ink-100);
+  border-radius: var(--font-size-base);
+  padding: var(--spacing-lg);
+  box-shadow: 0 var(--spacing-xs) var(--font-size-base) rgba(15, 23, 42, 0.04);
+}
+
+.signup-select-card {
+  background: none;
+  border: 0 none transparent;
+  border-image: none;
+  font-family: "noto serif";
+}
+
+.signup-screen.auth-screen--figma .signup-select-card.auth-select-card {
+  box-shadow: none;
+  padding: 0;
+}
+
+.signup-card-label {
+  display: block;
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--ink-400);
+  margin-bottom: var(--spacing-sm);
+}
+
+.signup-card-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: var(--font-size-lg);
+  color: var(--ink-900);
+  font-family: var(--font-base);
+  font-weight: 600;
+}
+
+.signup-card-input:focus {
+  color: var(--ink-900);
+}
+
+.signup-card-input::placeholder {
+  color: var(--ink-300);
+}
+
+.signup-card-title {
+  font-size: var(--dimension-13);
+  font-family: "noto serif";
+  font-weight: 700;
+  color: var(--ink-800);
+  margin-bottom: var(--dimension-9);
+}
+
+.signup-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.signup-chip {
+  border: var(--dimension-1-5) solid var(--ink-200);
+  background: var(--white);
+  color: var(--ink-700);
+  border-radius: var(--radius-full);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.signup-chip.selected {
+  background: var(--save-red);
+  border-color: var(--save-red);
+  color: var(--white);
+  box-shadow: 0 var(--dimension-6) var(--spacing-lg) rgba(232, 40, 26, 0.28);
+  transform: translateY(var(--dimension-neg-1));
+}
+
+.signup-step-label {
+  color: var(--ink-400);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  letter-spacing: var(--dimension-0-3);
+}
+
+.signup-footnote {
+  font-size: var(--font-size-sm);
+  color: var(--ink-400);
+  text-align: center;
+  margin-top: var(--spacing-sm);
+}
+
+/* Auth wizard DSM: Figma login/signup flow */
+.auth-screen--figma {
+  position: relative;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--spacing-3xl);
+  padding: 0 var(--spacing-4xl) var(--spacing-4xl);
+  overflow: hidden auto;
+  background: var(--white);
+}
+
+.cart-screen--figma {
+  padding-inline: var(--spacing-4xl);
+}
+
+.cart-screen--figma .section-header {
+  padding-inline: 0;
+}
+
+.cart-screen--figma .section-title {
+  font-size: var(--font-size-4xl);
+  line-height: var(--line-height-tight);
+}
+
+.cart-screen--figma .section-subtitle,
+.no-results-screen .empty-state-subtitle,
+.location-denied-screen .status-subtitle {
+  max-width: 100%;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-normal);
+  letter-spacing: var(--letter-spacing-title);
+  color: var(--ink-700);
+}
+
+.auth-screen--figma::after {
+  content: '';
+  position: absolute;
+  right: -30px;
+  top: 323px;
+  width: 223px;
+  height: 396px;
+  background: url("assets/images/Vector 13.png") center / contain no-repeat;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.auth-screen--figma > * {
+  position: relative;
+  z-index: 1;
+}
+
+.auth-screen--figma .auth-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: 0;
+  background: none;
+  text-align: center;
+}
+
+.auth-brand-icon {
+  width: var(--font-size-brand-icon);
+  height: var(--font-size-brand-icon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--spacing-xs);
+}
+
+.auth-brand-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.auth-screen--figma .auth-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--type-auth-title-size);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--type-auth-title-line-height);
+  letter-spacing: var(--type-auth-title-letter-spacing);
+  color: var(--ink-700);
+}
+
+.auth-screen--figma .auth-subtitle {
+  max-width: 100%;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-normal);
+  letter-spacing: var(--letter-spacing-title);
+  color: var(--ink-700);
+}
+
+.auth-screen--figma .signup-progress {
+  width: 100%;
+  margin: var(--spacing-2xl) 0 var(--spacing-md);
+}
+
+.auth-screen--figma .signup-progress-dot {
+  width: var(--dimension-10);
+  height: var(--dimension-10);
+  border-radius: var(--dimension-5);
+  background: var(--ink-100);
+}
+
+.auth-screen--figma .signup-progress-dot.active,
+.auth-screen--figma .signup-progress-dot.done {
+  background: var(--save-red);
+}
+
+.auth-screen--figma .signup-progress-dot.active {
+  box-shadow: 0 0 0 var(--dimension-5) rgba(164, 50, 69, 0.1);
+}
+
+.auth-screen--figma .signup-progress-line {
+  height: var(--border-width-thick);
+  background: var(--ink-100);
+}
+
+.auth-screen--figma .signup-step-label {
+  align-self: stretch;
+  margin: 0;
+  color: var(--ink-300);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-heavy);
+  line-height: var(--font-size-button);
+  letter-spacing: var(--dimension-0-2);
+}
+
+.auth-screen--figma .auth-line-panel {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  gap: var(--spacing-2xl);
+}
+
+.auth-line-field {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.auth-line-field .signup-card-label,
+.auth-line-field .input-card__label {
+  display: block;
+  margin: 0;
+  color: var(--ink-300);
+  font-family: var(--font-base);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-none);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+}
+
+.auth-line-field__control {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) 0 9px;
+  border-bottom: var(--border-width-thin) solid var(--ink-300);
+}
+
+.auth-line-field__control:focus-within {
+  border-bottom-width: var(--border-width-medium);
+  border-bottom-color: var(--ink-700);
+}
+
+.auth-line-field .signup-card-input,
+.auth-line-field .input-card__input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink-700);
+  font-family: var(--font-display);
+  font-size: var(--type-auth-input-size);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--type-auth-input-line-height);
+}
+
+.auth-line-field .signup-card-input::placeholder,
+.auth-line-field .input-card__input::placeholder {
+  color: var(--ink-300);
+  opacity: 1;
+}
+
+.auth-line-field__check {
+  width: var(--font-size-button);
+  height: var(--font-size-button);
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--ink-700);
+  color: var(--white);
+  font-size: var(--font-size-xxs);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-none);
+}
+
+.auth-screen--figma .signup-footnote {
+  margin: 0;
+  padding: var(--spacing-xs) var(--spacing-xs) 0;
+  color: var(--ink-300);
+  font-size: var(--font-size-sm);
+  line-height: var(--font-size-button);
+  text-align: center;
+  white-space: normal;
+}
+
+.auth-screen--figma .form-error {
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+.auth-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  width: 100%;
+}
+
+.auth-actions .btn {
+  min-height: 49px;
+}
+
+.auth-switch-link {
+  border: 0;
+  background: transparent;
+  color: var(--save-red);
+  font-family: var(--font-base);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-title);
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+@keyframes signupStepIn {
+  from {
+    opacity: 0;
+    transform: translateY(var(--spacing-sm)) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.quick-categories {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-6);
+}
+
+.quick-cat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+}
+
+.quick-cat:hover,
+.quick-cat:active {
+  transform: scale(0.95);
+}
+
+.quick-cat-icon {
+  width: var(--dimension-60);
+  height: var(--dimension-60);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--dimension-26);
+  transition: box-shadow var(--transition-fast);
+}
+
+.quick-cat:hover .quick-cat-icon,
+.quick-cat.selected .quick-cat-icon {
+  box-shadow: 0 var(--spacing-xs) var(--spacing-md) rgba(0,0,0,0.15);
+}
+
+.quick-cat-label {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--ink-600);
+  text-align: center;
+}
+
+.quick-cat.selected .quick-cat-icon {
+  outline: var(--border-width-medium) solid var(--save-red);
+  outline-offset: var(--border-width-medium);
+}
+
+.recent-searches {
+  padding: 0 var(--spacing-2xl);
+}
+
+.recent-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--space-4) 0;
+  border-bottom: var(--border-width-thin) solid var(--ink-100);
+  transition: color var(--transition-fast);
+}
+
+.recent-item:hover .recent-item-main {
+  color: var(--save-red);
+}
+
+.recent-item-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+}
+
+.recent-item-clear {
+  flex-shrink: 0;
+}
+
+.recent-searches-empty {
+  font-size: var(--font-size-sm);
+  color: var(--ink-400);
+  padding: var(--space-4) 0;
+  text-align: center;
+}
+
+.recent-item:last-child {
+  border-bottom: none;
+}
+
+.recent-item-text {
+  font-size: var(--font-size-base);
+  color: var(--ink-700);
+  flex: 1;
+}

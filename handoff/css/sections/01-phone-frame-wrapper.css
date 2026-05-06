@@ -1,0 +1,15 @@
+
+/* ============================================
+   PHONE FRAME WRAPPER
+   ============================================ */
+.phone-frame {
+  width: min(var(--layout-viewport-full-width), var(--screen-max));
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  box-shadow: 0 0 var(--dimension-60) rgba(0,0,0,0.6);
+}

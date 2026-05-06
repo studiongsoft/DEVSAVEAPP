@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Save – Find and reserve fashion items at nearby stores. Browse products, select a store, and hold your item for pickup.">
+  <title>Save – Reserve Items at Nearby Stores</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../tokens/tokens.css?v=auth-figma">
+  <link rel="stylesheet" href="styles.css?v=product-card-grid-price-swatch-gap">
+</head>
+<body>
+  <div id="app">
+    <!-- Screens are rendered dynamically -->
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" aria-live="polite" role="status"></div>
+
+  <!-- ── DATA ─────────────────────────────────────────────── -->
+  <script src="data/products.js?v=product-hero-gallery-v2"></script>
+  <script src="data/stores.js?v=store-no-map"></script>
+  <script src="data/offers.js?v=handoff-structure"></script>
+
+  <!-- ── STATE ────────────────────────────────────────────── -->
+  <script src="state/state.js?v=quick-view-sheet"></script>
+
+  <!-- ── UTILS ────────────────────────────────────────────── -->
+  <script src="utils/icons.js?v=header-cart-brand-mask"></script>
+  <script src="utils/helpers.js?v=filter-chip-component"></script>
+
+  <!-- ── COMPONENTS ───────────────────────────────────────── -->
+  <script src="components/header/header.js?v=header-cart-brand-mask"></script>
+  <script src="components/bottom-bar/bottom-bar.js?v=components-complete"></script>
+  <script src="components/status-hero/status-hero.js?v=asset-icons"></script>
+  <script src="components/empty-state/empty-state.js?v=components-complete"></script>
+  <script src="components/reservation-card/reservation-card.js?v=components-complete"></script>
+  <script src="components/pickup-code/pickup-code.js?v=components-complete"></script>
+  <script src="components/filter-group/filter-group.js?v=filter-chip-component"></script>
+  <script src="components/availability-card/availability-card.js?v=product-overlay-figma"></script>
+  <script src="components/auth-form/auth-form.js?v=auth-figma"></script>
+  <script src="components/user-menu/user-menu.js?v=menu-secondary-buttons"></script>
+  <script src="components/product-card/product-card.js?v=icon-add-vuesax"></script>
+  <script src="components/store-card/store-card.js?v=store-card-aside"></script>
+  <script src="components/offer-card/offer-card.js?v=special-offer-vector-13"></script>
+
+  <!-- ── SCREENS ──────────────────────────────────────────── -->
+  <script src="pages/search/search.js?v=search-figma-107-1683"></script>
+  <script src="pages/results/results.js?v=results-view-active-brand"></script>
+  <script src="pages/cart/cart.js?v=cart-flow"></script>
+  <script src="pages/login/login.js?v=auth-figma"></script>
+  <script src="pages/product-details/product-details.js?v=product-hero-gallery-v2"></script>
+  <script src="pages/choose-store/choose-store.js?v=handoff-structure"></script>
+  <script src="pages/pending/pending.js?v=handoff-structure"></script>
+  <script src="pages/confirmed/confirmed.js?v=asset-icons"></script>
+  <script src="pages/pickup/pickup.js?v=pickup-spacing"></script>
+  <script src="pages/rejected/rejected.js?v=handoff-structure"></script>
+  <script src="pages/expired/expired.js?v=handoff-structure"></script>
+  <script src="pages/no-results/no-results.js?v=asset-icons"></script>
+  <script src="pages/signup/signup.js?v=auth-figma"></script>
+  <script src="pages/location-denied/location-denied.js?v=asset-icons"></script>
+
+  <!-- ── CORE ─────────────────────────────────────────────── -->
+  <!-- renderer must come before navigation (needs SCREENS registry) -->
+  <script src="core/renderer.js?v=product-hero-gallery"></script>
+  <script src="core/nav-bar.js?v=cart-flow"></script>
+  <script src="core/navigation.js?v=quick-view-sheet"></script>
+
+  <!-- ── HANDLERS ─────────────────────────────────────────── -->
+  <script src="handlers/search-handlers.js?v=results-filter-chip"></script>
+  <script src="handlers/product-handlers.js?v=product-desc-toggle"></script>
+  <script src="handlers/cart-handlers.js?v=cart-reserve-cta"></script>
+  <script src="handlers/quick-view-handlers.js?v=icon-add-vuesax"></script>
+  <script src="handlers/store-handlers.js?v=asset-icons"></script>
+  <script src="handlers/auth-handlers.js?v=quick-view-sheet"></script>
+  <script src="handlers/util-handlers.js?v=asset-icons"></script>
+
+  <!-- ── ENTRY POINT ──────────────────────────────────────── -->
+  <script src="app.js?v=product-hero-gallery"></script>
+</body>
+</html>

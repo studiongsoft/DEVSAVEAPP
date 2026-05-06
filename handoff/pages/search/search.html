@@ -1,0 +1,125 @@
+<!--
+  search.html — Search screen composition (static handoff). Header + bottom bar: use slots or include fragments.
+-->
+<!-- slot: header show-back="false" location-label="Tel Aviv" -->
+
+<div class="screen-content search-page">
+  <div class="search-page__container">
+
+    <div class="search-wrap search-page__search-wrap input-card input-card--line auth-line-field">
+      <div class="auth-line-field__control search-line-field__control">
+        <span class="search-icon-left" aria-hidden="true">
+          <svg class="app-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" focusable="false">
+            <circle cx="11" cy="11" r="6.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M15.75 15.75 20 20" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <input
+          type="text"
+          class="search-input input-card__input"
+          id="search-query-input"
+          placeholder="search for items at nearby sores."
+          value=""
+          aria-label="Search for an item"
+          autocomplete="off"
+        >
+      </div>
+    </div>
+
+    <section class="search-page__filters" aria-label="Quick categories">
+      <p class="filter-label">Quick categories</p>
+      <div class="search-page__chips" role="radiogroup" aria-label="Category filters">
+        <!-- slot: chip label="Dresses" value="Dresses" active="false" -->
+        <!-- slot: chip label="Tops" value="Tops" active="false" -->
+        <!-- slot: chip label="Shoes" value="Shoes" active="false" -->
+        <!-- slot: chip label="Bags" value="Bags" active="false" -->
+      </div>
+      <button type="button" class="quick-categories-toggle" aria-expanded="false">
+        Show more
+      </button>
+    </section>
+  </div>
+
+  <div class="filter-section">
+
+    <!-- slot: filter-group label="Gender" -->
+    <div class="filter-group">
+      <p class="filter-label">Gender</p>
+      <div class="filter-options">
+        <button type="button" class="filter-opt chip chip--filter chip--sm" aria-label="Women" aria-pressed="false" role="radio" aria-checked="false">Women</button>
+        <button type="button" class="filter-opt chip chip--filter chip--sm" aria-label="Men" aria-pressed="false" role="radio" aria-checked="false">Men</button>
+        <button type="button" class="filter-opt chip chip--filter chip--sm" aria-label="Kids" aria-pressed="false" role="radio" aria-checked="false">Kids</button>
+        <button type="button" class="filter-opt chip chip--filter chip--sm" aria-label="Unisex" aria-pressed="false" role="radio" aria-checked="false">Unisex</button>
+      </div>
+    </div>
+
+    <!-- slot: filter-group label="Size" -->
+    <div class="filter-group">
+      <p class="filter-label">Size</p>
+      <div class="filter-options">
+        <button type="button" class="filter-opt chip chip--filter chip--sm" aria-label="XS" aria-pressed="false">XS</button>
+        <button type="button" class="filter-opt chip chip--filter chip--sm" aria-label="S" aria-pressed="false">S</button>
+        <button type="button" class="filter-opt chip chip--filter chip--sm" aria-label="M" aria-pressed="false">M</button>
+        <button type="button" class="filter-opt chip chip--filter chip--sm" aria-label="L" aria-pressed="false">L</button>
+        <button type="button" class="filter-opt chip chip--filter chip--sm" aria-label="XL" aria-pressed="false">XL</button>
+        <button type="button" class="filter-opt chip chip--filter chip--sm" aria-label="2XL" aria-pressed="false">2XL</button>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <p class="filter-label">Max price</p>
+      <div class="price-range price-range--single">
+        <div class="price-input-wrap input-card input-card--line auth-line-field">
+          <div class="auth-line-field__control price-line-field__control">
+            <input type="number" class="price-input input-card__input" id="price-max" placeholder="Max $" value="" aria-label="Maximum price" min="0" step="1">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <p class="filter-label">Location</p>
+      <div class="filter-options search-location-mode" role="radiogroup" aria-label="Search location">
+        <button type="button" class="filter-opt chip chip--filter chip--sm selected chip--active" aria-label="Around my device location" aria-pressed="true" role="radio" aria-checked="true">My location</button>
+        <button type="button" class="filter-opt chip chip--filter chip--sm" aria-label="Around an address" aria-pressed="false" role="radio" aria-checked="false">Address</button>
+      </div>
+
+      <label class="search-address-card search-address-card--disabled">
+        <input
+          type="text"
+          class="search-address-card__input"
+          id="search-address-input"
+          placeholder="Kfar Saba"
+          value=""
+          aria-label="Address or city"
+          autocomplete="street-address"
+          disabled
+        >
+      </label>
+      <p class="search-location-summary">Around my location · 5 km radius</p>
+    </div>
+
+    <div class="filter-group">
+      <p class="filter-label">Search radius</p>
+      <div class="filter-wrap search-radius-row">
+        <div class="radius-chip-row" role="radiogroup" aria-label="Search radius preset">
+          <button type="button" class="filter-opt chip chip--filter chip--sm" aria-pressed="false">1 km</button>
+          <button type="button" class="filter-opt chip chip--filter chip--sm selected chip--active" aria-pressed="true">5 km</button>
+          <button type="button" class="filter-opt chip chip--filter chip--sm" aria-pressed="false">10 km</button>
+        </div>
+        <label class="radius-custom-field">
+          <span class="radius-custom-field__label">Custom</span>
+          <input type="number" class="radius-custom-field__input" id="search-radius-custom-input" min="1" max="50" step="1" aria-label="Custom radius in kilometers">
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="gap-spacer"></div>
+</div>
+
+<!-- slot: bottom-bar primary-label="Search nearby" primary-aria-label="Search nearby" -->
+
+<p class="validation-message search-validation-msg" role="alert">
+  Enter a product or choose a category
+</p>

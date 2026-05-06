@@ -1,0 +1,41 @@
+
+/* ============================================
+   SECTION HEADER
+   ============================================ */
+.section-header {
+  padding: var(--space-6) var(--space-6) var(--space-4);
+}
+
+.section-title {
+  font-family: var(--type-page-title-family);
+  font-size: var(--type-page-title-size);
+  font-weight: var(--type-page-title-weight);
+  line-height: var(--type-page-title-line-height);
+  letter-spacing: var(--type-page-title-letter-spacing);
+  color: var(--type-page-title-color);
+}
+
+.section-title--with-store-icon {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+}
+
+.section-title--with-store-icon .app-icon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.section-title--with-store-icon .section-title__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.section-subtitle {
+  font-size: var(--type-page-copy-size);
+  line-height: var(--type-page-copy-line-height);
+  color: var(--type-page-copy-color);
+  margin-top: var(--spacing-sm);
+}

@@ -1,0 +1,18 @@
+<!-- slot: header show-back="true" -->
+<div class="screen-content save-status-screen save-status-screen--rejected">
+  <div class="save-status-screen__main">
+    <img class="save-status-top-icon" src="assets/icons/vuesax/linear/Property 1=Error.svg" alt="" aria-hidden="true">
+    <section class="save-status-copy">
+      <h1 class="save-status-title">Not Confirmed</h1>
+      <p class="save-status-subtitle">{STORE_NAME} couldn’t hold this item in your selected size</p>
+    </section>
+    <div class="save-status-notice">
+      <div class="save-status-notice__timer" aria-live="polite">Try another option</div>
+      <div class="save-status-notice__label">Nearby stores may still have it available</div>
+    </div>
+    <!-- slot: save-status-product-card -->
+  </div>
+  <button type="button" class="btn btn-primary button button--primary button--lg button--block save-status-cta" aria-label="Try another nearby store">
+    Try another store
+  </button>
+</div>

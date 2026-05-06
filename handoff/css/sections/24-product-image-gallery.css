@@ -1,0 +1,116 @@
+
+/* ============================================
+   PRODUCT IMAGE GALLERY
+   ============================================ */
+.product-hero {
+  position: relative;
+  height: var(--dimension-320);
+  overflow: hidden;
+  background: var(--ink-50);
+}
+
+.product-hero-slider {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+
+.product-hero-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  outline: none;
+}
+
+.product-hero-track::-webkit-scrollbar {
+  display: none;
+}
+
+.product-hero-slide {
+  flex: 0 0 100%;
+  min-width: 100%;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.product-hero-slide .product-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.product-hero-dots {
+  position: absolute;
+  bottom: var(--spacing-md);
+  left: 0;
+  right: 0;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.product-hero-dot {
+  pointer-events: auto;
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 0 0 1px rgba(37, 37, 45, 0.15);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--transition-fast), background var(--transition-fast);
+}
+
+.product-hero-dot--active {
+  background: var(--white);
+  transform: scale(1.25);
+}
+
+.product-hero-gradient {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--dimension-80);
+  background: linear-gradient(transparent, rgba(255,255,255,0.95));
+}
+
+.hero-fav-btn {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  width: var(--control-size-lg);
+  height: var(--control-size-lg);
+  border-radius: 50%;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(var(--spacing-sm));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  color: var(--ink-400);
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+}
+
+.hero-fav-btn.active {
+  color: var(--save-red);
+  background: rgba(255, 255, 255, 1);
+}

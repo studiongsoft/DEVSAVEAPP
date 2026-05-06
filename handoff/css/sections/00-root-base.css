@@ -1,0 +1,150 @@
+/* ============================================
+   SAVE APP – Design System & Global Styles
+   ============================================ */
+
+/* --- Reset & Base --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  /* Legacy aliases are mapped to generated tokens from tokens/tokens.css. */
+  --save-red: var(--color-brand-primary);
+  --save-red-dark: var(--color-brand-primary-dark);
+  --save-red-light: var(--color-brand-primary-light);
+  --save-red-xlight: var(--color-brand-primary-a08);
+  --save-red-pale: var(--color-brand-primary-a12);
+  --ink-900: var(--color-ink-900);
+  --ink-800: var(--color-ink-800);
+  --ink-700: var(--color-ink-700);
+  --ink-600: var(--color-ink-600);
+  --ink-500: var(--color-ink-500);
+  --ink-400: var(--color-ink-400);
+  --ink-300: var(--color-ink-300);
+  --ink-200: var(--color-ink-200);
+  --ink-100: var(--color-ink-100);
+  --ink-50: var(--color-ink-50);
+  --white: var(--color-surface-white);
+  --success: var(--color-semantic-success);
+  --success-light: var(--color-semantic-success-a10);
+  --warning: var(--color-semantic-warning);
+  --warning-light: var(--color-semantic-warning-a10);
+  --error: var(--color-semantic-error);
+  --error-light: var(--color-semantic-error-a10);
+  --pending: var(--color-semantic-pending);
+  --pending-light: var(--color-semantic-pending-a10);
+  --font-base: var(--font-family-base);
+  --font-display: var(--font-family-display);
+  --font-size-body: var(--font-size-app);
+  --font-size-emoji: var(--spacing-5xl);
+  --type-page-title-family: var(--font-display);
+  --type-page-title-size: var(--font-size-title);
+  --type-page-title-line-height: var(--line-height-title);
+  --type-page-title-letter-spacing: var(--letter-spacing-title);
+  --type-page-title-weight: var(--font-weight-regular);
+  --type-page-title-color: var(--ink-700);
+  --type-page-copy-size: var(--font-size-md);
+  --type-page-copy-line-height: var(--line-height-normal);
+  --type-page-copy-color: var(--ink-400);
+  --type-filter-label-family: var(--font-base);
+  --type-filter-label-size: var(--font-size-sm);
+  --type-filter-label-line-height: var(--line-height-none);
+  --type-filter-label-letter-spacing: var(--letter-spacing-caps);
+  --type-filter-label-weight: var(--font-weight-semibold);
+  --type-filter-label-color: var(--ink-500);
+  --space-search-components-gap: var(--spacing-3xl);
+  --space-filter-label-to-options: var(--space-3);
+  --type-auth-title-size: var(--font-size-auth-title);
+  --type-auth-title-line-height: var(--line-height-price);
+  --type-auth-title-letter-spacing: -1px;
+  --type-auth-input-size: var(--font-size-title);
+  --type-auth-input-line-height: var(--spacing-3xl);
+  --space-1: var(--spacing-xs);
+  --space-2: var(--spacing-sm);
+  --space-3: var(--spacing-md);
+  --space-4: var(--spacing-lg);
+  --space-5: var(--spacing-xl);
+  --space-6: var(--spacing-2xl);
+  --space-8: var(--spacing-3xl);
+  --space-10: var(--spacing-4xl);
+  --space-12: var(--spacing-5xl);
+  --space-16: var(--spacing-6xl);
+  --layout-screen-max: var(--layout-screen-max-width);
+  --screen-max: var(--layout-screen-max-width);
+  --header-height: var(--layout-header-height);
+  --bottom-safe: env(safe-area-inset-bottom, var(--layout-bottom-safe-min));
+  --transition-fast: var(--duration-fast) var(--easing-standard);
+  --transition-base: var(--duration-base) var(--easing-standard);
+  --transition-slow: var(--duration-slow) var(--easing-standard);
+  --transition-spring: var(--duration-spring) var(--easing-spring);
+  --dimension-neg-20: calc(var(--spacing-xs) - var(--spacing-2xl));
+  --dimension-neg-8: calc(var(--spacing-xs) - var(--spacing-md));
+  --dimension-neg-3: calc(var(--border-width-thin) - var(--spacing-xs));
+  --dimension-neg-2: calc(var(--border-width-thin) - var(--border-width-thick));
+  --dimension-neg-1: calc(var(--border-width-thin) - var(--border-width-medium));
+  --dimension-neg-0-9: var(--letter-spacing-tight);
+  --dimension-neg-0-5: var(--letter-spacing-price);
+  --dimension-neg-0-3: var(--letter-spacing-title);
+  --dimension-neg-0-1: var(--letter-spacing-normal);
+  --dimension-0-2: var(--letter-spacing-normal);
+  --dimension-0-3: var(--letter-spacing-wide);
+  --dimension-0-5: var(--letter-spacing-chip);
+  --dimension-1-5: var(--border-width-medium);
+  --dimension-5: calc(var(--spacing-xs) + var(--border-width-thin));
+  --dimension-6: calc(var(--spacing-sm) - var(--border-width-medium));
+  --dimension-7: calc(var(--spacing-sm) - var(--border-width-thin));
+  --dimension-9: calc(var(--spacing-sm) + var(--border-width-thin));
+  --dimension-10: var(--font-size-xxs);
+  --dimension-13: var(--font-size-caption);
+  --dimension-18: var(--font-size-button);
+  --dimension-19: var(--font-size-xl);
+  --dimension-22: var(--font-size-title);
+  --dimension-26: var(--font-size-logo);
+  --dimension-30: var(--font-size-display);
+  --dimension-34: calc(var(--spacing-3xl) + var(--border-width-medium));
+  --dimension-38: calc(var(--spacing-4xl) - var(--border-width-medium));
+  --dimension-42: calc(var(--spacing-4xl) + var(--border-width-medium));
+  --dimension-45: calc(var(--control-size-lg) + var(--border-width-thin));
+  --dimension-46: calc(var(--control-size-lg) + var(--border-width-medium));
+  --dimension-56: var(--font-size-icon-hero);
+  --dimension-58: calc(var(--spacing-6xl) - var(--spacing-sm) + var(--border-width-medium));
+  --dimension-60: calc(var(--spacing-6xl) - var(--spacing-xs));
+  --dimension-68: calc(var(--spacing-6xl) + var(--spacing-xs));
+  --dimension-80: calc(var(--spacing-6xl) + var(--spacing-lg));
+  --dimension-100: var(--font-size-hero-emoji);
+  --dimension-130: calc(var(--spacing-4xl) + var(--spacing-4xl) + var(--spacing-4xl) + var(--spacing-sm) + var(--border-width-medium));
+  --dimension-180: calc(var(--dimension-130) + var(--spacing-5xl) + var(--border-width-medium));
+  --dimension-240: calc(var(--spacing-4xl) + var(--spacing-4xl) + var(--spacing-4xl) + var(--spacing-4xl) + var(--spacing-4xl) + var(--spacing-4xl));
+  --dimension-280: calc(var(--spacing-6xl) + var(--spacing-6xl) + var(--spacing-6xl) + var(--spacing-6xl) + var(--spacing-2xl));
+  --dimension-300: calc(var(--dimension-280) + var(--spacing-xl));
+  --dimension-310: calc(var(--dimension-300) + var(--dimension-10));
+  --dimension-320: calc(var(--dimension-300) + var(--spacing-xl));
+  --dimension-999: var(--radius-full);
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: var(--ink-900);
+  font-family: var(--font-base);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--ink-900);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#app {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: var(--color-ink-900);
+  gap: 0;
+}

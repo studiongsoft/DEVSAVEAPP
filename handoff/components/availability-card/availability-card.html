@@ -1,0 +1,22 @@
+<!--
+  availability-card.html — Product availability summary panel.
+-->
+<div class="availability-block availability-card" aria-label="Product availability">
+  <div class="availability-card__header">
+    <div class="availability-card__title">
+      <span class="availability-card__icon">
+        <img class="app-icon" src="assets/icons/vuesax/linear/reserve.svg" alt="" aria-hidden="true">
+      </span>
+      <span>Availability</span>
+    </div>
+    <span class="availability-card__status">{AVAILABILITY_SUMMARY}</span>
+  </div>
+  <div class="availability-card__row">
+    <span class="availability-card__label">Closest store</span>
+    <span class="availability-card__value">
+      <img class="app-icon" src="assets/icons/vuesax/linear/tag.svg" alt="" aria-hidden="true">
+      {NEAREST_DISTANCE}
+    </span>
+  </div>
+  <p class="availability-card__updated">Updated 12 min ago</p>
+</div>

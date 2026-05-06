@@ -1,0 +1,105 @@
+
+/* ============================================
+   FILTER SHEET / FILTER OPTIONS
+   ============================================ */
+.filter-group {
+  padding: var(--space-4) var(--space-6);
+}
+
+.filter-label {
+  font-family: var(--type-filter-label-family);
+  font-size: var(--type-filter-label-size);
+  font-weight: var(--type-filter-label-weight);
+  line-height: var(--type-filter-label-line-height);
+  letter-spacing: var(--type-filter-label-letter-spacing);
+  color: var(--type-filter-label-color);
+  text-transform: uppercase;
+  margin-bottom: var(--space-2);
+}
+
+.filter-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.filter-opt {
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  cursor: pointer;
+  border: var(--dimension-1-5) solid var(--ink-200);
+  background: var(--white);
+  color: var(--ink-700);
+  transition: all var(--transition-fast);
+  user-select: none;
+}
+
+.filter-opt.selected {
+  background: var(--ink-900);
+  color: var(--white);
+  border-color: var(--ink-900);
+}
+
+.filter-opt.color-opt {
+  width: var(--dimension-38);
+  height: var(--dimension-38);
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.filter-opt.color-opt.selected::after {
+  content: '';
+  position: absolute;
+  inset: var(--dimension-neg-3);
+  border-radius: 50%;
+  border: var(--border-width-medium) solid var(--ink-900);
+}
+
+.price-range {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--spacing-lg);
+  width: 100%;
+  max-width: 100%;
+}
+
+.price-range--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.price-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: var(--spacing-sm) var(--space-4);
+  border: var(--dimension-1-5) solid var(--ink-200);
+  border-radius: var(--radius-md);
+  font-family: var(--font-base);
+  font-size: var(--font-size-base);
+  color: var(--ink-900);
+  background: var(--ink-50);
+  outline: none;
+  transition: border-color var(--transition-fast);
+  text-align: center;
+}
+
+.price-input:focus {
+  border-color: var(--save-red);
+  background: var(--white);
+}
+
+.price-separator {
+  align-self: center;
+  color: var(--ink-300);
+  font-size: var(--font-size-base);
+  white-space: nowrap;
+  line-height: var(--line-height-none);
+}

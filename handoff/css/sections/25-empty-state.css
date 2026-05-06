@@ -1,0 +1,90 @@
+
+/* ============================================
+   EMPTY STATE
+   ============================================ */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-16) var(--space-8);
+  gap: var(--space-4);
+}
+
+.empty-state-icon {
+  font-size: var(--dimension-56);
+  margin-bottom: var(--space-2);
+}
+
+.empty-state-icon img.app-icon,
+.empty-state-icon .app-icon {
+  display: block;
+  width: auto;
+  height: 48px;
+  max-width: min(200px, 70vw);
+  object-fit: contain;
+  margin: 0 auto var(--space-2);
+  font-size: unset;
+}
+
+.empty-state-title {
+  font-family: var(--type-page-title-family);
+  font-size: var(--type-page-title-size);
+  font-weight: var(--type-page-title-weight);
+  line-height: var(--type-page-title-line-height);
+  letter-spacing: var(--type-page-title-letter-spacing);
+  color: var(--type-page-title-color);
+}
+
+.empty-state-subtitle {
+  font-size: var(--type-page-copy-size);
+  color: var(--type-page-copy-color);
+  line-height: var(--type-page-copy-line-height);
+}
+
+.empty-state-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: var(--dimension-280);
+  margin-top: var(--space-4);
+}
+
+.no-results-screen .empty-state-title,
+.location-denied-screen .status-title {
+  font-size: var(--font-size-4xl);
+}
+
+.no-results-screen,
+.location-denied-screen {
+  padding-inline: var(--spacing-4xl);
+}
+
+.no-results-screen + .bottom-bar,
+.location-denied-screen + .bottom-bar {
+  padding-inline: var(--spacing-4xl);
+}
+
+.no-results-screen + .bottom-bar,
+.location-denied-screen + .bottom-bar {
+  border-top: none;
+}
+
+.no-results-screen .empty-state,
+.location-denied-screen .status-hero,
+.location-denied-screen .location-benefits-wrap {
+  padding-inline: 0;
+}
+
+.no-results-screen .empty-state-icon img.app-icon {
+  width: 80px;
+  height: 80px;
+  max-width: none;
+}
+
+.empty-state-icon-original-size .empty-state-icon img.app-icon {
+  width: 80px;
+  height: 80px;
+  max-width: none;
+}

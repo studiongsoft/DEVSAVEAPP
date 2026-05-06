@@ -1,0 +1,164 @@
+
+/* ============================================
+   FIGMA REFRESH — Filter Chip Component
+   ============================================ */
+.chip.chip--filter,
+.filter-opt.chip--filter {
+  min-height: 32px;
+  padding: 7px 13px;
+  border: var(--border-width-thin) solid var(--ink-100);
+  border-radius: 0;
+  background: var(--white);
+  color: var(--ink-700);
+  box-shadow: none;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-chip);
+  line-height: var(--line-height-normal);
+  text-transform: uppercase;
+  gap: var(--spacing-sm);
+}
+
+.chip.chip--filter:hover,
+.chip.chip--filter:active,
+.filter-opt.chip--filter:hover,
+.filter-opt.chip--filter:active {
+  background: var(--white);
+  border-color: var(--ink-200);
+  color: var(--ink-700);
+}
+
+.chip.chip--filter.selected,
+.chip.chip--filter.chip--active,
+.filter-opt.chip--filter.selected,
+.filter-opt.chip--filter.chip--active {
+  background: var(--white);
+  border-color: var(--save-red);
+  color: var(--save-red);
+}
+
+.chip.chip--filter .app-icon,
+.chip.chip--filter.selected .app-icon,
+.chip.chip--filter.chip--active .app-icon,
+.filter-opt.chip--filter .app-icon,
+.filter-opt.chip--filter.selected .app-icon,
+.filter-opt.chip--filter.chip--active .app-icon {
+  width: 16px;
+  height: 16px;
+  filter: none;
+}
+
+.results-filter-chip.chip.chip--filter.filter-active {
+  border-color: var(--ink-100);
+  color: var(--ink-700);
+}
+
+.results-filter-chip.chip.chip--filter.filter-active:hover,
+.results-filter-chip.chip.chip--filter.filter-active:active {
+  border-color: var(--ink-200);
+  color: var(--ink-700);
+}
+
+.search-page .chip.chip--filter.selected,
+.search-page .chip.chip--filter.chip--active,
+.search-page .filter-opt.chip--filter.selected,
+.search-page .filter-opt.chip--filter.chip--active {
+  background: var(--white);
+  border-color: var(--color-brand-primary);
+  color: var(--ink-700);
+}
+
+.search-page .chip.chip--filter.selected:hover,
+.search-page .chip.chip--filter.selected:active,
+.search-page .chip.chip--filter.chip--active:hover,
+.search-page .chip.chip--filter.chip--active:active,
+.search-page .filter-opt.chip--filter.selected:hover,
+.search-page .filter-opt.chip--filter.selected:active,
+.search-page .filter-opt.chip--filter.chip--active:hover,
+.search-page .filter-opt.chip--filter.chip--active:active {
+  border-color: var(--color-brand-primary);
+  color: var(--ink-700);
+}
+
+.search-page .price-line-field__control {
+  min-height: 32px;
+}
+
+.search-page .price-line-field__control .price-input {
+  width: 100%;
+  min-height: 32px;
+  padding: 7px 13px;
+  border: var(--border-width-thin) solid var(--ink-100);
+  border-radius: 0;
+  background: var(--white);
+  color: var(--ink-700);
+  box-shadow: none;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-chip);
+  line-height: var(--line-height-normal);
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.search-page .price-line-field__control .price-input:hover,
+.search-page .price-line-field__control .price-input:focus {
+  border-color: var(--ink-200);
+  outline: none;
+}
+
+.search-page .price-line-field__control .price-input::placeholder {
+  color: var(--ink-700);
+  opacity: 1;
+}
+
+.search-page .price-range--single .price-input-wrap {
+  width: 50%;
+}
+
+.search-page .search-radius-custom-wrap {
+  margin-top: 0;
+}
+
+.search-page .search-radius-custom-input {
+  min-height: 32.17px;
+  padding: 7px 44px 7px 13px;
+  border: var(--border-width-thin) solid var(--ink-100);
+  border-radius: 0;
+  background: var(--white);
+  color: var(--ink-700);
+  box-shadow: none;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: 0.55px;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.search-page .search-radius-custom-input:hover,
+.search-page .search-radius-custom-input:focus {
+  border-color: var(--ink-200);
+  outline: none;
+}
+
+.search-page .search-radius-custom-suffix {
+  color: var(--ink-700);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.55px;
+  text-transform: uppercase;
+}
+
+.search-page__chips,
+.filter-options,
+.signup-chip-row,
+.search-radius-row {
+  gap: var(--spacing-sm);
+}
+
+.search-page__chips .chip--filter {
+  flex: 0 0 auto;
+}

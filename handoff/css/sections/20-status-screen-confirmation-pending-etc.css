@@ -1,0 +1,85 @@
+
+/* ============================================
+   STATUS SCREEN (Confirmation, Pending, etc)
+   ============================================ */
+.status-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-10) var(--space-6) var(--space-6);
+}
+
+.status-icon-wrap {
+  width: var(--dimension-80);
+  height: var(--dimension-80);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-6);
+  position: relative;
+}
+
+.status-icon-wrap.confirmed {
+  background: var(--success-light);
+}
+
+.status-icon-wrap.pending {
+  background: var(--pending-light);
+}
+
+.status-icon-wrap.rejected {
+  background: var(--error-light);
+}
+
+.status-icon-wrap.expired {
+  background: var(--ink-100);
+}
+
+.status-icon-wrap.status-icon-neutral {
+  border-radius: 0;
+  background: transparent;
+}
+
+.status-icon-wrap.status-icon-neutral::before {
+  content: '';
+  width: 80px;
+  height: 80px;
+  background: url("assets/icons/vuesax/linear/Property 1=Location.svg") center / contain no-repeat;
+}
+
+.status-icon-wrap.status-icon-neutral .app-icon,
+.status-icon-wrap.status-icon-neutral svg {
+  display: none;
+}
+
+.status-icon-wrap svg,
+.status-icon-wrap .app-icon {
+  width: var(--dimension-38);
+  height: var(--dimension-38);
+}
+
+.status-title {
+  font-family: var(--type-page-title-family);
+  font-size: var(--type-page-title-size);
+  font-weight: var(--type-page-title-weight);
+  line-height: var(--type-page-title-line-height);
+  letter-spacing: var(--type-page-title-letter-spacing);
+  color: var(--type-page-title-color);
+  margin-bottom: var(--space-2);
+}
+
+.status-subtitle {
+  font-size: var(--type-page-copy-size);
+  color: var(--type-page-copy-color);
+  line-height: var(--type-page-copy-line-height);
+  max-width: var(--dimension-300);
+}
+
+.status-highlight {
+  font-size: var(--dimension-18);
+  font-weight: 700;
+  color: var(--save-red);
+  margin-top: var(--space-4);
+}

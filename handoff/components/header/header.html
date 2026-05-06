@@ -1,0 +1,26 @@
+<!--
+  header.html — App header fragment (visual reference).
+  Composition: logo, location chip, cart, menu. Interactive wiring is specified in header.spec.md.
+-->
+<header class="app-header">
+  <div class="header-inline-row">
+    <button type="button" class="header-logo" aria-label="Save - Home">
+      <img class="header-logo__img" src="assets/images/logosave.svg" alt="save">
+    </button>
+  </div>
+  <div class="header-actions">
+    <button type="button" class="location-chip" aria-label="Search near Tel Aviv, 5 kilometer radius. Tap to change">
+      <svg class="location-chip__pin" width="10" height="12" viewBox="0 0 10 12" fill="none" aria-hidden="true" focusable="false">
+        <path d="M5 0.75C2.76 0.75 0.95 2.56 0.95 4.8C0.95 7.7 5 11.25 5 11.25C5 11.25 9.05 7.7 9.05 4.8C9.05 2.56 7.24 0.75 5 0.75Z" fill="currentColor"/>
+        <circle cx="5" cy="4.8" r="1.35" fill="white"/>
+      </svg>
+      <span>{LOCATION_LABEL}</span>
+    </button>
+    <button type="button" class="header-cart-btn icon-btn" aria-label="Shopping cart">
+      <span class="header-cart-icon" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="icon-btn" aria-label="Menu">
+      <img class="app-icon" src="assets/icons/vuesax/linear/menu.svg" alt="" aria-hidden="true">
+    </button>
+  </div>
+</header>

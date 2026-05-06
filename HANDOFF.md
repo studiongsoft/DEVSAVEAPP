@@ -1,5 +1,9 @@
 # Studio → Dev Handoff Contract (v1.3.1)
 
+The deliverable bundle used by development is maintained in the **`handoff/`** directory (`handoff/README.md` is the same contract with bundle layout notes).
+
+---
+
 This directory is the **canonical handoff format** between the studio team and the web development department. Studio produces. Dev consumes.
 
 This document is the contract. If the format here doesn't fit a future need, we update this document first — then update the artifacts. The artifacts never lead the contract.
