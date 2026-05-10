@@ -410,7 +410,8 @@
   top: var(--spacing-2xl);
   bottom: auto;
   width: 32px;
-  max-height: 172px;
+  height: fit-content;
+  max-height: 160px;
   padding: 6px 0;
   align-items: center;
   border-radius: var(--radius-sm);
@@ -427,7 +428,8 @@
 
 .product-card__rail-sizes {
   width: 100%;
-  max-height: 106px;
+  flex: 0 1 auto;
+  max-height: 96px;
   gap: 0;
 }
 
@@ -528,9 +530,13 @@
 }
 
 .product-feed--grid .product-card__list-overlay,
-.product-feed--grid .product-card__size-rail,
 .product-feed--grid .product-card__feed-actions {
   display: none;
+}
+
+/* Size rail stays on the image in grid view (same handlers as list). */
+.product-feed--grid .product-card__size-rail {
+  display: flex;
 }
 
 .product-feed--grid .product-card__feed-footer {

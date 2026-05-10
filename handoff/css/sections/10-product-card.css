@@ -491,9 +491,11 @@
 .product-feed--grid .product-card__size-rail {
   width: 44px;
   top: var(--spacing-xs);
-  right: var(--spacing-xs);
-  bottom: var(--spacing-xs);
-  max-height: calc(100% - var(--spacing-md));
+  left: var(--spacing-xs);
+  right: auto;
+  bottom: auto;
+  height: fit-content;
+  max-height: 148px;
 }
 
 .product-feed--grid .product-card__rail-add {
@@ -508,7 +510,7 @@
 }
 
 .product-feed--grid .product-card__rail-sizes {
-  max-height: 100px;
+  max-height: 88px;
 }
 
 .product-feed--grid .product-card__rail-size {

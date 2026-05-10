@@ -2478,9 +2478,11 @@ html, body {
 .product-feed--grid .product-card__size-rail {
   width: 44px;
   top: var(--spacing-xs);
-  right: var(--spacing-xs);
-  bottom: var(--spacing-xs);
-  max-height: calc(100% - var(--spacing-md));
+  left: var(--spacing-xs);
+  right: auto;
+  bottom: auto;
+  height: fit-content;
+  max-height: 148px;
 }
 
 .product-feed--grid .product-card__rail-add {
@@ -2495,7 +2497,7 @@ html, body {
 }
 
 .product-feed--grid .product-card__rail-sizes {
-  max-height: 100px;
+  max-height: 88px;
 }
 
 .product-feed--grid .product-card__rail-size {
@@ -7692,7 +7694,8 @@ html, body {
   top: var(--spacing-2xl);
   bottom: auto;
   width: 32px;
-  max-height: 172px;
+  height: fit-content;
+  max-height: 160px;
   padding: 6px 0;
   align-items: center;
   border-radius: var(--radius-sm);
@@ -7709,7 +7712,8 @@ html, body {
 
 .product-card__rail-sizes {
   width: 100%;
-  max-height: 106px;
+  flex: 0 1 auto;
+  max-height: 96px;
   gap: 0;
 }
 
@@ -7810,9 +7814,13 @@ html, body {
 }
 
 .product-feed--grid .product-card__list-overlay,
-.product-feed--grid .product-card__size-rail,
 .product-feed--grid .product-card__feed-actions {
   display: none;
+}
+
+/* Size rail stays on the image in grid view (same handlers as list). */
+.product-feed--grid .product-card__size-rail {
+  display: flex;
 }
 
 .product-feed--grid .product-card__feed-footer {

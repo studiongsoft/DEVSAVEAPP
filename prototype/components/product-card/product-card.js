@@ -4,15 +4,6 @@
 
 const FEED_SWATCHES_MAX_INLINE = 4;
 
-/** Match score 0–100 for overlay pill; uses product.matchPercent or falls back from matchType. */
-function getProductMatchPercent(product) {
-  const raw = Number(product?.matchPercent);
-  if (Number.isFinite(raw)) return Math.min(100, Math.max(0, Math.round(raw)));
-  if (product?.matchType === 'exact') return 96;
-  if (product?.matchType === 'similar') return 78;
-  return 85;
-}
-
 function getFeedCompareAtPrice(product, offer) {
   if (!offer || !product) return null;
   const m = String(offer.discount || '').match(/(\d+(?:\.\d+)?)/);
@@ -94,9 +85,6 @@ function renderProductCard(product) {
              <span class="placeholder-emoji">${getProductEmoji(product.imgType)}</span>
            </div>`;
 
-  const matchPct = getProductMatchPercent(product);
-  const matchPctHTML = `<span class="product-card__feed-match-pct${product.matchType === 'similar' ? ' product-card__feed-match-pct--similar' : ''}" aria-label="Visual match ${matchPct} percent">${matchPct}%</span>`;
-
   const offerLine = offer
     ? `<p class="product-card__feed-offer"><strong>${escapeHtml(offer.discount)}</strong> ${escapeHtml(offer.discountType)}</p>`
     : '';
@@ -171,10 +159,7 @@ function renderProductCard(product) {
         ${gridAddHTML}
       </div>
       <h3 class="product-card__feed-title">${nameSafe}</h3>
-      <div class="product-card__feed-price-row">
-        ${matchPctHTML}
-        <p class="product-card__feed-price-now">$${product.price}</p>
-      </div>
+      <p class="product-card__feed-price-now">$${product.price}</p>
       ${swatchesHTML}
       <div class="product-card__grid-bottom">
         ${renderFeedProductMeta(product)}
