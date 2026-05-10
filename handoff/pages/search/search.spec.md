@@ -23,7 +23,7 @@ See `search.html`. Text placeholders use `{FIELD}` tokens. Mock: `mock.json` →
 | `searchQuery` | Input value |
 | `selectedCategories` | Multi-select quick categories |
 | `quickCategoriesExpanded` | Show 4 vs all chips |
-| `selectedGender`, `selectedSizes`, `priceMax` | Filter values |
+| `selectedGenders`, `selectedSizes`, `priceMax` | Filter values (genders multi-select like sizes) |
 | `locationMode` | `current` or `address` |
 | `address`, `radiusKm` | Location summary inputs |
 | `recentSearches` | Suggested history (overlay in prototype) |
@@ -35,4 +35,4 @@ See `search.html`. Text placeholders use `{FIELD}` tokens. Mock: `mock.json` →
 - Header location chip and menu open overlays documented under `header` / `user-menu` specs.
 
 ## Accessibility
-Search input has `aria-label`; filter groups expose `role="radiogroup"` where appropriate; validation region uses `role="alert"`.
+Search input has `aria-label`; quick category chips use `role="group"` with toggle semantics (multi-select); validation region uses `role="alert"`.
