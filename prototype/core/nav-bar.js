@@ -17,6 +17,7 @@ const SCREEN_LABELS = {
   expired: { icon: 'expired', label: 'Expired' },
   noResults: { icon: 'exclamation', label: 'No Results' },
   locationDenied: { icon: 'locationDenied', label: 'No Location' },
+  noConnection: { icon: 'exclamation', label: 'No Connection' },
 };
 
 function createNavDemoBar() {

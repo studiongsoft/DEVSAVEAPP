@@ -1,76 +1,96 @@
 <!-- ============================================================================
-     product-card.html — visual reference fragment for ProductCard component
-     ============================================================================
-     COMPOSITION
-     - Badge atoms via slot comments in __badges
-     - IconButton atom via slot comment in __meta (favorite button)
-
-     DATA POPULATION
-     Field placeholders use {FIELD_NAME}. Mock data is in the bundle root mock.json under products.
+     product-card.html — Results feed variant (list + dense grid: sizes on media rail)
+     Matches prototype product-card--feed: vertical size scroller on image, overlay copy,
+     footer block for grid.price / swatches / meta / SAVE.
+     Field placeholders: {BRAND}, {NAME}, {PRICE}, {STORE_COUNT}, {NEAREST_DIST}, {MATCH_PCT},
+     {IMAGE_SRC}, {PRODUCT_ID} (for spec only — omit from production HTML per contract).
+     No data-* / id except label-input pairing (prototype adds runtime hooks).
      ============================================================================ -->
 
-<!-- variant: exact match, not favorited -->
-<article class="product-card" role="listitem" aria-label="{NAME} by {BRAND}, ${PRICE}">
-
-  <div class="product-card__media">
-    <img class="product-card__img" src="{IMAGE_SRC}" alt="{NAME}">
-    <div class="product-card__badges">
-      <!-- slot: badge variant="success" label="Exact match" -->
+<!-- Example: exact match product in results feed (many items) -->
+<article class="product-card product-card--feed" role="listitem" aria-label="{NAME} by {BRAND}">
+  <div class="product-card__feed-media-wrap">
+    <div class="product-card__media product-card__media--feed">
+      <img class="product-card__img" src="{IMAGE_SRC}" alt="{NAME}">
+      <div class="product-card__list-overlay">
+        <div class="product-card__list-copy">
+          <p class="product-card__list-brand">{BRAND}</p>
+          <h3 class="product-card__list-title">{NAME}</h3>
+          <p class="product-card__list-price">${PRICE}</p>
+        </div>
+        <div class="product-card__list-side">
+          <div class="product-card__feed-swatches" role="group" aria-label="Colors">
+            <button type="button" class="product-card__feed-swatch color-swatch--1a1a1e product-card__feed-swatch--selected" aria-pressed="true" aria-label="Color #1A1A1E"></button>
+            <button type="button" class="product-card__feed-swatch color-swatch--c8b8a2" aria-pressed="false" aria-label="Color #C8B8A2"></button>
+            <button type="button" class="product-card__feed-swatch product-card__feed-swatch--more" aria-label="More colors">
+              <img class="app-icon product-card__feed-swatch-more-glyph" src="assets/icons/vuesax/linear/vuesax/linear/add.svg" alt="" aria-hidden="true">
+            </button>
+          </div>
+          <div class="product-card__feed-meta">
+            <span><strong>{STORE_COUNT}</strong> Stores</span>
+            <span class="product-card__feed-dot" aria-hidden="true"></span>
+            <span>{NEAREST_DIST}</span>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="product-card__media-hit" aria-label="View full details: {NAME}"></button>
+      <div class="product-card__media-chrome">
+        <div class="product-card__size-rail" aria-label="Choose size">
+          <button type="button" class="product-card__rail-scroll product-card__rail-scroll--up" aria-label="Scroll sizes up">⌃</button>
+          <div class="product-card__rail-sizes">
+            <!-- Inline size stack: same order & classes as prototype renderProductCard size rail -->
+            <button type="button" class="product-card__rail-size" aria-pressed="false">XS</button>
+            <button type="button" class="product-card__rail-size" aria-pressed="false">S</button>
+            <button type="button" class="product-card__rail-size product-card__rail-size--selected" aria-pressed="true">M</button>
+            <button type="button" class="product-card__rail-size" aria-pressed="false">L</button>
+            <button type="button" class="product-card__rail-size" aria-pressed="false">XL</button>
+            <button type="button" class="product-card__rail-size" aria-pressed="false">2XL</button>
+          </div>
+          <button type="button" class="product-card__rail-scroll product-card__rail-scroll--down" aria-label="Scroll sizes down">⌄</button>
+        </div>
+        <div class="product-card__feed-actions" aria-label="Product actions">
+          <button type="button" class="product-card__feed-action product-card__feed-action--save" aria-label="SAVE {NAME} at a store">
+            <img class="app-icon" src="assets/icons/vuesax/linear/reserve.svg" alt="" aria-hidden="true">
+          </button>
+          <button type="button" class="product-card__feed-action product-card__feed-action--add" aria-label="Add {NAME} to cart">
+            <img class="app-icon product-card__plus-icon" src="assets/icons/vuesax/linear/vuesax/linear/add.svg" alt="" aria-hidden="true">
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <div class="product-card__body">
-    <div class="product-card__brand">{BRAND}</div>
-    <div class="product-card__name">{NAME}</div>
-    <div class="product-card__price">${PRICE}</div>
-    <div class="product-card__meta">
-      <div class="product-card__stores">{STORE_COUNT} stores · {NEAREST_DIST}</div>
-      <!-- slot: icon-button variant="ghost" size="sm" icon="heart" ariaLabel="Add to favorites" active=false -->
+  <div class="product-card__feed-footer">
+    <div class="product-card__grid-heading">
+      <p class="product-card__feed-brand-name">{BRAND}</p>
+      <button type="button" class="product-card__grid-add" aria-label="Add {NAME} to cart">
+        <img class="app-icon product-card__plus-icon" src="assets/icons/vuesax/linear/vuesax/linear/add.svg" alt="" aria-hidden="true">
+      </button>
     </div>
-  </div>
-
-</article>
-
-<!-- variant: similar match -->
-<article class="product-card" role="listitem" aria-label="{NAME} by {BRAND}, ${PRICE}">
-
-  <div class="product-card__media">
-    <img class="product-card__img" src="{IMAGE_SRC}" alt="{NAME}">
-    <div class="product-card__badges">
-      <!-- slot: badge variant="info" label="Similar item" -->
+    <h3 class="product-card__feed-title">{NAME}</h3>
+    <p class="product-card__feed-price-row">
+      <span class="product-card__feed-match-pct" aria-label="Visual match {MATCH_PCT} percent">{MATCH_PCT}%</span>
+      <span class="product-card__feed-price-now">${PRICE}</span>
+    </p>
+    <div class="product-card__feed-swatches" role="group" aria-label="Colors">
+      <button type="button" class="product-card__feed-swatch color-swatch--1a1a1e product-card__feed-swatch--selected" aria-pressed="true" aria-label="Color #1A1A1E"></button>
+      <button type="button" class="product-card__feed-swatch color-swatch--c8b8a2" aria-pressed="false" aria-label="Color #C8B8A2"></button>
+      <button type="button" class="product-card__feed-swatch product-card__feed-swatch--more" aria-label="More colors">
+        <img class="app-icon product-card__feed-swatch-more-glyph" src="assets/icons/vuesax/linear/vuesax/linear/add.svg" alt="" aria-hidden="true">
+      </button>
     </div>
-  </div>
-
-  <div class="product-card__body">
-    <div class="product-card__brand">{BRAND}</div>
-    <div class="product-card__name">{NAME}</div>
-    <div class="product-card__price">${PRICE}</div>
-    <div class="product-card__meta">
-      <div class="product-card__stores">{STORE_COUNT} stores · {NEAREST_DIST}</div>
-      <!-- slot: icon-button variant="ghost" size="sm" icon="heart" ariaLabel="Add to favorites" active=false -->
+    <div class="product-card__grid-bottom">
+      <div class="product-card__feed-meta">
+        <span><strong>{STORE_COUNT}</strong> Stores</span>
+        <span class="product-card__feed-dot" aria-hidden="true"></span>
+        <span>{NEAREST_DIST}</span>
+      </div>
+      <button type="button" class="product-card__grid-save" aria-label="SAVE {NAME} at a store">
+        <img class="app-icon" src="assets/icons/vuesax/linear/reserve.svg" alt="" aria-hidden="true">
+      </button>
     </div>
+    <!-- When offer applies, consumer adds compare + offer line per mock -->
+    <!-- <span class="product-card__feed-price-was" aria-hidden="false">$XX</span> -->
+    <!-- <p class="product-card__feed-offer"><strong>20%</strong> Discount</p> -->
   </div>
-
-</article>
-
-<!-- state: favorited -->
-<article class="product-card" role="listitem" aria-label="{NAME} by {BRAND}, ${PRICE}">
-
-  <div class="product-card__media">
-    <img class="product-card__img" src="{IMAGE_SRC}" alt="{NAME}">
-    <div class="product-card__badges">
-      <!-- slot: badge variant="success" label="Exact match" -->
-    </div>
-  </div>
-
-  <div class="product-card__body">
-    <div class="product-card__brand">{BRAND}</div>
-    <div class="product-card__name">{NAME}</div>
-    <div class="product-card__price">${PRICE}</div>
-    <div class="product-card__meta">
-      <div class="product-card__stores">{STORE_COUNT} stores · {NEAREST_DIST}</div>
-      <!-- slot: icon-button variant="ghost" size="sm" icon="heart-filled" ariaLabel="Remove from favorites" active=true -->
-    </div>
-  </div>
-
 </article>

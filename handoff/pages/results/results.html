@@ -48,13 +48,13 @@
     <p class="filter-label">Exact matches</p>
   </div>
   <div class="product-feed" role="list" aria-label="Exact matching products">
-    <!-- slot: product-card foreach productId in pages.results.productIds (resolve entities.products) -->
+    <!-- slot: product-card--feed foreach productId (resolve products[]; see handoff/components/product-card/product-card.html) -->
   </div>
   <div class="section-block section-block--bordered">
     <p class="filter-label">Similar items</p>
   </div>
   <div class="product-feed" role="list" aria-label="Similar products">
-    <!-- slot: product-card foreach similarProductId in pages.results (implementation resolves matchType similar) -->
+    <!-- slot: product-card--feed foreach similar products (matchType similar) -->
   </div>
   <div class="gap-spacer"></div>
 </div>

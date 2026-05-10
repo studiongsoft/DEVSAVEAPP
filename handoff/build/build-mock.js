@@ -88,6 +88,11 @@ const mock = {
       query: 'zzle foobar',
     },
     locationDenied: {},
+
+    noConnection: {
+      title: 'No connection',
+      subtitle: 'Check your internet and try again.',
+    },
   },
 };
 

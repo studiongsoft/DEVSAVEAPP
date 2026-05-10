@@ -423,6 +423,10 @@
     "noResults": {
       "query": "zzle foobar"
     },
-    "locationDenied": {}
+    "locationDenied": {},
+    "noConnection": {
+      "title": "No connection",
+      "subtitle": "Check your internet and try again."
+    }
   }
 }

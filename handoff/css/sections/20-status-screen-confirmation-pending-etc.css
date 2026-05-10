@@ -54,6 +54,18 @@
   display: none;
 }
 
+.status-icon-wrap.no-connection-icon::before {
+  content: '';
+  width: 80px;
+  height: 80px;
+  background: url("assets/images/offline-no-connection.svg") center / contain no-repeat;
+}
+
+.status-icon-wrap.no-connection-icon .app-icon,
+.status-icon-wrap.no-connection-icon svg {
+  display: none;
+}
+
 .status-icon-wrap svg,
 .status-icon-wrap .app-icon {
   width: var(--dimension-38);

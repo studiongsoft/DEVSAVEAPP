@@ -7,7 +7,7 @@ const path = require('path');
 
 const repoRoot = path.resolve(__dirname, '../..');
 const handoffRoot = path.resolve(__dirname, '..');
-const srcPath = path.join(repoRoot, 'styles.css');
+const srcPath = path.join(repoRoot, 'prototype', 'styles.css');
 const outDir = path.join(handoffRoot, 'css', 'sections');
 
 const src = fs.readFileSync(srcPath, 'utf8');

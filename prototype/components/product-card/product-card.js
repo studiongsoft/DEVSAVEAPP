@@ -171,7 +171,10 @@ function renderProductCard(product) {
         ${gridAddHTML}
       </div>
       <h3 class="product-card__feed-title">${nameSafe}</h3>
-      <p class="product-card__feed-price-now">$${product.price}</p>
+      <div class="product-card__feed-price-row">
+        ${matchPctHTML}
+        <p class="product-card__feed-price-now">$${product.price}</p>
+      </div>
       ${swatchesHTML}
       <div class="product-card__grid-bottom">
         ${renderFeedProductMeta(product)}

@@ -52,28 +52,34 @@
 }
 
 .no-results-screen .empty-state-title,
-.location-denied-screen .status-title {
+.location-denied-screen .status-title,
+.no-connection-screen .status-title {
   font-size: var(--font-size-4xl);
 }
 
 .no-results-screen,
-.location-denied-screen {
+.location-denied-screen,
+.no-connection-screen {
   padding-inline: var(--spacing-4xl);
 }
 
 .no-results-screen + .bottom-bar,
-.location-denied-screen + .bottom-bar {
+.location-denied-screen + .bottom-bar,
+.no-connection-screen + .bottom-bar {
   padding-inline: var(--spacing-4xl);
 }
 
 .no-results-screen + .bottom-bar,
-.location-denied-screen + .bottom-bar {
+.location-denied-screen + .bottom-bar,
+.no-connection-screen + .bottom-bar {
   border-top: none;
 }
 
 .no-results-screen .empty-state,
 .location-denied-screen .status-hero,
-.location-denied-screen .location-benefits-wrap {
+.location-denied-screen .location-benefits-wrap,
+.no-connection-screen .status-hero,
+.no-connection-screen .location-benefits-wrap {
   padding-inline: 0;
 }
 

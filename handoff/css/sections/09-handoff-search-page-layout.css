@@ -1055,7 +1055,12 @@
 .location-denied-screen .location-benefit-icon,
 .location-denied-screen + .bottom-bar,
 .location-denied-screen + .bottom-bar .btn,
-.location-denied-screen + .bottom-bar .button {
+.location-denied-screen + .bottom-bar .button,
+.no-connection-screen .location-benefits-card,
+.no-connection-screen .location-benefit-icon,
+.no-connection-screen + .bottom-bar,
+.no-connection-screen + .bottom-bar .btn,
+.no-connection-screen + .bottom-bar .button {
   border-radius: 0;
 }
 

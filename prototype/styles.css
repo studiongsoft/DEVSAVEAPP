@@ -1944,7 +1944,12 @@ html, body {
 .location-denied-screen .location-benefit-icon,
 .location-denied-screen + .bottom-bar,
 .location-denied-screen + .bottom-bar .btn,
-.location-denied-screen + .bottom-bar .button {
+.location-denied-screen + .bottom-bar .button,
+.no-connection-screen .location-benefits-card,
+.no-connection-screen .location-benefit-icon,
+.no-connection-screen + .bottom-bar,
+.no-connection-screen + .bottom-bar .btn,
+.no-connection-screen + .bottom-bar .button {
   border-radius: 0;
 }
 
@@ -4492,6 +4497,18 @@ html, body {
   display: none;
 }
 
+.status-icon-wrap.no-connection-icon::before {
+  content: '';
+  width: 80px;
+  height: 80px;
+  background: url("assets/images/offline-no-connection.svg") center / contain no-repeat;
+}
+
+.status-icon-wrap.no-connection-icon .app-icon,
+.status-icon-wrap.no-connection-icon svg {
+  display: none;
+}
+
 .status-icon-wrap svg,
 .status-icon-wrap .app-icon {
   width: var(--dimension-38);
@@ -4930,28 +4947,34 @@ html, body {
 }
 
 .no-results-screen .empty-state-title,
-.location-denied-screen .status-title {
+.location-denied-screen .status-title,
+.no-connection-screen .status-title {
   font-size: var(--font-size-4xl);
 }
 
 .no-results-screen,
-.location-denied-screen {
+.location-denied-screen,
+.no-connection-screen {
   padding-inline: var(--spacing-4xl);
 }
 
 .no-results-screen + .bottom-bar,
-.location-denied-screen + .bottom-bar {
+.location-denied-screen + .bottom-bar,
+.no-connection-screen + .bottom-bar {
   padding-inline: var(--spacing-4xl);
 }
 
 .no-results-screen + .bottom-bar,
-.location-denied-screen + .bottom-bar {
+.location-denied-screen + .bottom-bar,
+.no-connection-screen + .bottom-bar {
   border-top: none;
 }
 
 .no-results-screen .empty-state,
 .location-denied-screen .status-hero,
-.location-denied-screen .location-benefits-wrap {
+.location-denied-screen .location-benefits-wrap,
+.no-connection-screen .status-hero,
+.no-connection-screen .location-benefits-wrap {
   padding-inline: 0;
 }
 
@@ -6472,7 +6495,8 @@ html, body {
 
 .cart-screen--figma .section-subtitle,
 .no-results-screen .empty-state-subtitle,
-.location-denied-screen .status-subtitle {
+.location-denied-screen .status-subtitle,
+.no-connection-screen .status-subtitle {
   max-width: 100%;
   margin: 0;
   font-family: var(--font-display);

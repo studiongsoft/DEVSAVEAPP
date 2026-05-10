@@ -187,6 +187,8 @@ function handleDelegatedClick(event) {
     'reset-and-search': () => resetAndSearch(),
     'show-toast': () => showToast(message),
     'enable-location': () => enableLocation(),
+    'retry-connection': () => { showToast('Checking connection…'); navigate('search'); },
+    'go-to-cart-offline': () => navigate('cart'),
     'submit-login': () => submitLogin(),
     'submit-signup': () => submitSignup(),
     'signup-step-2': () => goSignupStep2(),

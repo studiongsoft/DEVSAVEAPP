@@ -206,7 +206,8 @@
 
 .cart-screen--figma .section-subtitle,
 .no-results-screen .empty-state-subtitle,
-.location-denied-screen .status-subtitle {
+.location-denied-screen .status-subtitle,
+.no-connection-screen .status-subtitle {
   max-width: 100%;
   margin: 0;
   font-family: var(--font-display);
